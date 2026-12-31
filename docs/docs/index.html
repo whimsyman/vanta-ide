@@ -1,0 +1,2169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vanta documentation — LumaUI for iPhone</title>
+    <meta
+      name="description"
+      content="Install Vanta on Windows, learn the LumaUI language, use the visual designer and debugger, and build and sign your iPhone app."
+    />
+    <meta name="theme-color" content="#0d0f11" />
+    <link rel="canonical" href="https://vanta.justloofy.dev/docs/" />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="preload" href="../inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../site.css?v=2.0.0" />
+    <link rel="stylesheet" href="docs.css?v=2.0.0" />
+    <script src="../site.js?v=2.0.0" defer></script>
+    <script src="docs.js?v=2.0.0" defer></script>
+  </head>
+  <body class="manual">
+    <a class="skip" href="#reader">Skip to content</a>
+    <header class="mast">
+      <nav class="docwrap" aria-label="Main">
+        <a class="wordmark" href="../"><img alt="" src="../mark.svg" width="31" height="31" />Vanta</a>
+        <a class="doc-mark" href="#introduction">Docs</a>
+        <button class="lookup" aria-label="Search documentation" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+            <circle cx="10.5" cy="10.5" r="7.5" />
+            <path d="m16 16 5 5" /></svg
+          ><span>Search documentation</span><kbd>Ctrl K</kbd>
+        </button>
+        <a href="https://github.com/whimsyman/vanta-ide" class="repo"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+            <path
+              d="M9 22v-3c-4 1.2-4-2-6-2m12 5v-3.8c0-1-.2-1.5-.7-2 3.3-.4 6.7-1.6 6.7-7.3A5.7 5.7 0 0 0 19.5 5c.2-.6.4-2.2-.2-3.6 0 0-1.2-.4-4.1 1.5a14.8 14.8 0 0 0-6.4 0C5.9 1 4.7 1.4 4.7 1.4 4.1 2.8 4.3 4.4 4.5 5A5.7 5.7 0 0 0 3 8.9c0 5.7 3.4 6.9 6.7 7.3-.5.5-.7 1.1-.7 2"
+            /></svg
+          >GitHub
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ico small"><path d="M6 18 18 6M6 6h12v12" /></svg
+        ></a>
+        <a
+          href="https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe"
+          class="nav-dl"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M2 2h9.25v9.25H2zm10.75 0H22v9.25h-9.25zM2 12.75h9.25V22H2zm10.75 0H22V22h-9.25z"
+            /></svg
+          >Download</a
+        >
+      </nav>
+      <div class="mobile-nav">
+        <button aria-expanded="false" aria-controls="contents">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M3 6h18M3 12h18M3 18h18" /></svg
+          >Browse docs</button
+        ><span>Vanta 2.0</span>
+      </div>
+    </header>
+    <div class="docwrap pages">
+      <nav id="contents" aria-label="Documentation">
+        <div>
+          <strong>Get started</strong><a href="#introduction">Overview</a
+          ><a href="#installation">Installation</a><a href="#first-app">Your first app</a
+          ><a href="#projects">Projects and files</a>
+        </div>
+        <div>
+          <strong>LumaUI</strong><a href="#language">Language basics</a><a href="#state">State and bindings</a
+          ><a href="#collections">Lists and loops</a><a href="#layout">Layout and styling</a
+          ><a href="#controls">Controls and input</a><a href="#actions">Actions and functions</a
+          ><a href="#navigation">Navigation and tabs</a>
+        </div>
+        <div>
+          <strong>Workspace</strong><a href="#editor">Editor and preview</a
+          ><a href="#design">Visual designer</a><a href="#debug">Debugging</a
+          ><a href="#settings">Settings and keys</a><a href="#github">GitHub</a>
+        </div>
+        <div>
+          <strong>Build and ship</strong><a href="#build">Build an IPA</a
+          ><a href="#signing">Sign for a device</a><a href="#xcode">Export to Xcode</a>
+        </div>
+        <div>
+          <strong>Reference</strong><a href="#react">Existing React apps</a
+          ><a href="#limitations">Platform limits</a><a href="#troubleshooting">Troubleshooting</a>
+        </div>
+        <a class="report" href="https://github.com/whimsyman/vanta-ide/issues"
+          >Report an issue
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ico small"><path d="M6 18 18 6M6 6h12v12" /></svg
+        ></a>
+      </nav>
+      <main id="reader" tabindex="-1">
+        <article id="introduction" data-title="Overview" tabindex="-1">
+          <div class="category">Get started</div>
+          <h1>Vanta for Windows</h1>
+          <p class="lead">
+            Use Vanta to write an iPhone app, try it in a live preview and build an IPA on a Windows PC.
+          </p>
+          <div class="guide-links">
+            <a href="#installation"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path
+                  fill="currentColor"
+                  stroke="none"
+                  d="M2 2h9.25v9.25H2zm10.75 0H22v9.25h-9.25zM2 12.75h9.25V22H2zm10.75 0H22V22h-9.25z"
+                /></svg
+              >Install Vanta
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+            ><a href="#first-app"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >Create your first app
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+          <figure>
+            <button type="button" class="stage" data-enlarge aria-label="Enlarge screenshot">
+              <img
+                loading="lazy"
+                src="../v2-editor.png"
+                width="1540"
+                height="964"
+                alt="A Checklist project open in Vanta with a LumaUI editor and interactive preview."
+              />
+            </button>
+            <figcaption>
+              A Checklist project open in Vanta with a LumaUI editor and interactive preview.
+            </figcaption>
+          </figure>
+          <h2 id="introduction-how-a-lumaui-app-runs">How a LumaUI app runs</h2>
+          <p>
+            LumaUI is Vanta’s declarative language. You describe a screen as a tree of views in
+            <code>.luma</code> files. Controls read state, and actions change it. Vanta compiles these files
+            into a program for its iOS runtime.
+          </p>
+          <p>
+            While you edit, a browser-based phone preview runs that program on Windows. In the installed app,
+            the arm64 host uses UIKit for native controls and JavaScriptCore for the program logic. LumaUI
+            screens do not load a WebKit page.
+          </p>
+          <h2 id="introduction-choose-a-starting-point">Choose a starting point</h2>
+          <p>
+            If you’re new to the language, try the <a href="#first-app">Checklist walkthrough</a>, then change
+            the <a href="#language">counter example</a>. If you prefer working visually, open
+            <a href="#design">Design</a> and move a view in the tree. To follow a tap through the app, use
+            <a href="#debug">Debug</a>.
+          </p>
+          <p>
+            Vanta 2.0 can also open <a href="#react">existing React projects</a>. These keep their original
+            web-based runtime.
+          </p>
+          <aside class="note">
+            LumaUI uses SwiftUI-style syntax and its own compiler. To work with Swift projects, Apple’s
+            Simulator or the full iOS SDK, see <a href="#limitations">platform limits</a>.
+          </aside>
+          <nav class="adjacent" aria-label="Related pages">
+            <span></span><a href="#installation"><small>Next</small><span>Installation</span></a>
+          </nav>
+        </article>
+
+        <article id="installation" data-title="Installation" tabindex="-1">
+          <div class="category">Get started</div>
+          <h1>Install Vanta</h1>
+          <p class="lead">
+            The Windows x64 installer includes the editor, preview, compiler, iOS runtime and signing tools.
+          </p>
+          <h2 id="installation-download-and-verify">Download and verify</h2>
+          <p>
+            On Windows 10 or 11 x64, download the
+            <a
+              href="https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe"
+              >Vanta 2.0.0 installer</a
+            >
+            and the
+            <a
+              href="https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe.sha256"
+              >matching SHA-256 file</a
+            >. The installer has no Windows publisher signature. If Windows shows an unknown publisher
+            warning, check the source and file before deciding whether to run it.
+          </p>
+          <p>Open PowerShell in your download folder and run this command.</p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >PowerShell<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre
+              tabindex="0"
+            ><code class="plaintext">Get-FileHash .\Vanta-Setup-2.0.0-x64.exe -Algorithm SHA256</code></pre>
+          </div>
+          <p>
+            Compare the entire hash with the value in the checksum file. Letter case does not matter. If the
+            values differ, discard the file and get a fresh copy from
+            <a href="https://github.com/whimsyman/vanta-ide/releases">GitHub Releases</a>.
+          </p>
+          <h2 id="installation-run-setup">Run setup</h2>
+          <ol>
+            <li>
+              Close any running copy of Vanta. Run the setup executable and choose whether to create a desktop
+              shortcut.
+            </li>
+            <li>
+              Open <strong>Vanta</strong> from the Windows Start menu. Setup installs it for the current
+              Windows account.
+            </li>
+            <li>
+              Choose <strong>New project</strong> to <a href="#first-app">start building</a>. GitHub sign-in
+              is optional.
+            </li>
+          </ol>
+          <h2 id="installation-update-or-uninstall">Update or uninstall</h2>
+          <p>
+            For updates, close Vanta and run the installer from the
+            <a href="https://github.com/whimsyman/vanta-ide/releases/latest">latest release</a>. To remove
+            Vanta, open <strong>Settings → Apps</strong> in Windows, select Vanta and choose
+            <strong>Uninstall</strong>. Your projects and preferences stay on your PC.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#introduction"><small>Previous</small><span>Overview</span></a
+            ><a href="#first-app"><small>Next</small><span>Your first app</span></a>
+          </nav>
+        </article>
+
+        <article id="first-app" data-title="Your first app" tabindex="-1">
+          <div class="category">Get started</div>
+          <h1>Build a checklist</h1>
+          <p class="lead">
+            Start with the included Checklist app. Change its title, follow the Add action and package a local
+            build.
+          </p>
+          <h2 id="first-app-create-a-project">Create a project</h2>
+          <ol>
+            <li>
+              On the launcher, choose <strong>New project</strong> or press <kbd>Ctrl</kbd> + <kbd>N</kbd>. In
+              an open workspace, use <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>.
+            </li>
+            <li>
+              Enter a project name such as <strong>Today</strong>. The name becomes the folder name. Set an
+              optional author and use a three-part version such as <code>1.0.0</code>.
+            </li>
+            <li>
+              Check the generated bundle identifier and the location. The default parent folder is
+              <strong>Documents → Vanta Projects</strong>. Choose <strong>Create project</strong>.
+            </li>
+          </ol>
+          <figure>
+            <button type="button" class="stage" data-enlarge aria-label="Enlarge screenshot">
+              <img
+                loading="lazy"
+                src="../v2-new.png"
+                width="820"
+                height="605"
+                alt="The project form shows the destination folder before you create it."
+              />
+            </button>
+            <figcaption>The project form shows the destination folder before you create it.</figcaption>
+          </figure>
+          <h2 id="first-app-make-a-visible-change">Make a visible change</h2>
+          <p>
+            Open <code>ContentView.luma</code>. Find <code>Text("Today")</code> and replace the quoted value
+            with <code>"This week"</code>. The preview updates after a short pause. If you stopped it, press
+            <kbd>F5</kbd>.
+          </p>
+          <p>
+            The heading belongs to the view. Changing this string leaves the app’s display name and bundle
+            identifier alone.
+          </p>
+          <h2 id="first-app-follow-a-tap">Follow a tap</h2>
+          <p>
+            Type a task into <strong>New task</strong>. The field writes through <code>$draft</code>. The Add
+            button uses <code>.disabled(draft.isEmpty)</code> to prevent an empty task. Press
+            <strong>Add</strong> to append the draft and clear the field.
+          </p>
+          <p>
+            The starter uses <code>@AppStorage("tasks")</code> for the list and <code>@State</code> for the
+            temporary draft. A <code>ScrollView</code> contains the rows that <code>ForEach</code> generates.
+            Tap a task to remove it from the list. To see the action run one line at a time, follow
+            <a href="#debug">Debug an action</a>.
+          </p>
+          <h2 id="first-app-create-a-build">Create a build</h2>
+          <p>
+            Save with <kbd>Ctrl</kbd> + <kbd>S</kbd>. Choose <strong>Build IPA</strong> and select the
+            unsigned option. After the build finishes, expand <code>build</code> in the project tree.
+            <a href="#signing">Sign the app</a> before installing on a standard iPhone.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#installation"><small>Previous</small><span>Installation</span></a
+            ><a href="#projects"><small>Next</small><span>Projects and files</span></a>
+          </nav>
+        </article>
+
+        <article id="projects" data-title="Projects and files" tabindex="-1">
+          <div class="category">Get started</div>
+          <h1>Projects and files</h1>
+          <p class="lead">
+            A Vanta project lives in a local folder. You can make a backup by copying that folder with its
+            source, configuration and assets.
+          </p>
+          <h2 id="projects-what-belongs-in-a-project">What belongs in a project</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Path</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>ContentView.luma</code></td>
+                  <td>
+                    Defines the root view. Put additional view types in this file or separate
+                    <code>.luma</code> files.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>ios.json</code></td>
+                  <td>
+                    Stores the app name, version, build number, bundle ID and icon path. Use
+                    <strong>Project → Project Settings</strong> to edit them.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>assets/</code></td>
+                  <td>Contains local media. Use an opaque square 1024 × 1024 PNG for the app icon.</td>
+                </tr>
+                <tr>
+                  <td><code>build/</code></td>
+                  <td>
+                    Contains generated IPAs and Xcode exports. Make changes to the original project and build
+                    again.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Use <strong>Project → Import Asset</strong> to add media. Right-click a file or folder to see its
+            actions. Keep passwords, certificates and unrelated files outside the project. Even unused media
+            can appear in a build.
+          </p>
+          <h2 id="projects-return-to-an-existing-project">Return to an existing project</h2>
+          <p>
+            Choose <strong>File → Close Project</strong> to save and return to the launcher. Open a project
+            folder with <kbd>Ctrl</kbd> + <kbd>O</kbd>. Search recent projects by name, folder, author,
+            repository or branch. Pin a project to keep it near the top.
+          </p>
+          <h2 id="projects-remove-or-delete">Remove or delete</h2>
+          <p>
+            Open the <strong>…</strong> menu on a recent project. <strong>Remove from Recents</strong> leaves
+            the folder on disk. <strong>Delete project…</strong> asks for confirmation before moving the full
+            local folder to the Recycle Bin.
+          </p>
+          <aside class="note">
+            Check the exact path and back up unpushed changes first. Deleting the folder includes its local
+            Git history and generated builds. Its GitHub repository remains online.
+          </aside>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#first-app"><small>Previous</small><span>Your first app</span></a
+            ><a href="#language"><small>Next</small><span>Language basics</span></a>
+          </nav>
+        </article>
+
+        <article id="language" data-title="Language basics" tabindex="-1">
+          <div class="category">LumaUI</div>
+          <h1>Read a LumaUI view</h1>
+          <p class="lead">
+            A view describes the interface for the current state. An action describes what happens when
+            someone uses a control.
+          </p>
+          <h2 id="language-run-the-counter">Run the counter</h2>
+          <p>
+            In a scratch project, replace <code>ContentView.luma</code> with the complete example below. The
+            phone starts at zero. Press <strong>Add</strong> a few times, then change the increment to
+            <code>2</code>.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var count = 0
+
+  var body: some View {
+    VStack(spacing: 16) {
+      Text("Count: \(count)")
+        .font(.largeTitle)
+        .bold()
+      Button("Add") { count += 1 }
+        .buttonStyle(.borderedProminent)
+    }
+  }
+}</code></pre>
+          </div>
+          <h2 id="language-read-the-declaration">Read the declaration</h2>
+          <ol>
+            <li>
+              <code>import LumaUI</code> makes the built-in views available. A project can contain several
+              view declarations. Use <code>ContentView</code> as the entry point.
+            </li>
+            <li>
+              <code>struct ContentView: View</code> declares a view. Its <code>body</code> describes which
+              views to render.
+            </li>
+            <li>
+              <code>@State private var count = 0</code> gives this view a mutable number. The button updates
+              the number in its action block.
+            </li>
+            <li>
+              <code>Text("Count: \(count)")</code> inserts the current number into the label. The rendered
+              text follows changes in the value.
+            </li>
+            <li>
+              <code>VStack</code> lays out the label above the button. Chained calls such as
+              <code>.font(.largeTitle)</code> modify the preceding view.
+            </li>
+          </ol>
+          <h2 id="language-expressions-and-conditions">Expressions and conditions</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Expression</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>let</code> / <code>var</code></td>
+                  <td>Declare a constant or a variable. Use state for data that changes the UI.</td>
+                </tr>
+                <tr>
+                  <td><code>+ - * / %</code></td>
+                  <td>Compute values and remainders.</td>
+                </tr>
+                <tr>
+                  <td><code>== != &gt; &gt;= &lt; &lt;=</code></td>
+                  <td>Compare two values. A single <code>=</code> assigns a value in an action.</td>
+                </tr>
+                <tr>
+                  <td><code>! &amp;&amp; ||</code></td>
+                  <td>Negate a condition, require both conditions or accept either one.</td>
+                </tr>
+                <tr>
+                  <td><code>ok ? "Yes" : "No"</code></td>
+                  <td>
+                    Choose one of two values. Use <code>if</code> and <code>else</code> to choose between
+                    whole views.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>// Note</code></td>
+                  <td>A comment runs to the end of the line.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="language-respond-to-text-input">Respond to text input</h2>
+          <p>
+            This second example swaps the hint for a greeting when you type. The dollar sign passes a writable
+            binding to the field.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var name = ""
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 16) {
+      TextField("Your name", text: $name)
+      if name.isEmpty {
+        Text("Type a name above")
+          .foregroundColor(.secondary)
+      } else {
+        Text("Hello, \(name)").font(.title)
+      }
+    }
+    .padding(24)
+  }
+}</code></pre>
+          </div>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#projects"><small>Previous</small><span>Projects and files</span></a
+            ><a href="#state"><small>Next</small><span>State and bindings</span></a>
+          </nav>
+        </article>
+
+        <article id="state" data-title="State and bindings" tabindex="-1">
+          <div class="category">LumaUI</div>
+          <h1>State, bindings and storage</h1>
+          <p class="lead">
+            Choose where a value lives and which controls can change it. Keep a single owner for each value.
+          </p>
+          <h2 id="state-choose-a-property">Choose a property</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Declaration</th>
+                  <th>Use it for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>@State private var draft = ""</code></td>
+                  <td>
+                    An edit, a temporary selection or a count owned by the current view. Expect a fresh value
+                    when the app restarts.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>@AppStorage("read") var read = false</code></td>
+                  <td>
+                    A small preference or list that should survive app launches. Use a distinct, stable key
+                    for each saved value.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>var title: String</code></td>
+                  <td>A value passed from a parent when the child only needs to display it.</td>
+                </tr>
+                <tr>
+                  <td><code>@Binding var finished: Bool</code></td>
+                  <td>A child view that needs to write back to a parent-owned value.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="state-pass-a-value-to-a-child">Pass a value to a child</h2>
+          <p>
+            The parent owns <code>read</code>. The child receives <code>finished: $read</code>, then gives the
+            switch <code>$finished</code>. Flip the switch and the parent’s label changes too.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ReadingRow: View {
+  var title: String
+  @Binding var finished: Bool
+
+  var body: some View {
+    Toggle(title, isOn: $finished)
+  }
+}
+
+struct ContentView: View {
+  @AppStorage("chapter-read") var read = false
+
+  var body: some View {
+    VStack(spacing: 12) {
+      ReadingRow(title: "Chapter one", finished: $read)
+      Text(read ? "Finished" : "In progress")
+    }
+    .padding(24)
+  }
+}</code></pre>
+          </div>
+          <p>
+            Move the <code>ReadingRow</code> declaration into <code>ReadingRow.luma</code> with its own
+            <code>import LumaUI</code> to reuse it across screens. Keep one declaration of each view type.
+          </p>
+          <h2 id="state-read-a-binding-error">Read a binding error</h2>
+          <p>
+            If a control reports that it needs a binding, check the argument label and the dollar sign.
+            <code>Text(name)</code> reads a string. <code>TextField("Name", text: $name)</code> reads and
+            changes it.
+          </p>
+          <aside class="note">
+            Preview storage and iPhone storage are separate. Use app storage for ordinary local data. Keep
+            passwords and private keys out of it.
+          </aside>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#language"><small>Previous</small><span>Language basics</span></a
+            ><a href="#collections"><small>Next</small><span>Lists and loops</span></a>
+          </nav>
+        </article>
+
+        <article id="collections" data-title="Lists and loops" tabindex="-1">
+          <div class="category">LumaUI</div>
+          <h1>Lists and loops</h1>
+          <p class="lead">Use an array for ordered values and ForEach to produce one view per item.</p>
+          <h2 id="collections-remove-an-item-by-index">Remove an item by index</h2>
+          <p>
+            Tap a row to print its name and remove it. Using indices lets you remove one occurrence even when
+            two items have the same text.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var queue = ["Inbox", "Notes", "Drafts"]
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 12) {
+      Text("Remaining: \(queue.count)").bold()
+      ForEach(queue.indices, id: \.self) { i in
+        Button(queue[i]) {
+          print(queue[i])
+          queue.remove(at: i)
+        }
+      }
+      if queue.isEmpty {
+        Text("All done")
+      }
+    }
+    .padding(20)
+  }
+}</code></pre>
+          </div>
+          <h2 id="collections-store-several-fields-in-a-record">Store several fields in a record</h2>
+          <p>
+            A flat record groups related values. Here, each task has a title and a completion flag. Flip a
+            switch and the row writes directly to <code>$tasks[i].done</code>. Unlike the starter, completed
+            tasks stay in the list.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct Task {
+  var title: String
+  var done = false
+}
+
+struct ContentView: View {
+  @State private var tasks = [
+    Task(title: "Read"),
+    Task(title: "Take a walk")
+  ]
+
+  var body: some View {
+    VStack(spacing: 16) {
+      ForEach(tasks.indices, id: \.self) { i in
+        Toggle(tasks[i].title, isOn: $tasks[i].done)
+      }
+    }
+    .padding(24)
+  }
+}</code></pre>
+          </div>
+          <p>
+            The <code>Task</code> declaration has no <code>: View</code> or <code>body</code>. Supply its
+            required field with <code>Task(title: "Read")</code>. The default value sets <code>done</code> to
+            false.
+          </p>
+          <aside class="note">
+            LumaUI supports simple, flat Swift-style records. Custom initializers, generics and automatic
+            migrations of previously saved data are outside this model. Plan for existing data before changing
+            saved fields.
+          </aside>
+          <h2 id="collections-choose-the-iteration-source">Choose the iteration source</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>ForEach(items, id: \.self) { item in … }</code></td>
+                  <td>Display the values directly. Use this form for distinct values.</td>
+                </tr>
+                <tr>
+                  <td><code>ForEach(items.indices, id: \.self) { i in … }</code></td>
+                  <td>
+                    Read <code>items[i]</code> or remove the item at <code>i</code>. The indices change after
+                    a removal.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>0..&lt;5</code> / <code>1...5</code></td>
+                  <td>The first range gives 0 through 4. The second includes both 1 and 5.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="collections-read-and-update-arrays">Read and update arrays</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Operation</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>items.count</code></td>
+                  <td>Number of entries in the array.</td>
+                </tr>
+                <tr>
+                  <td><code>items.isEmpty</code></td>
+                  <td>True when there are no entries. Show an empty state or disable a button.</td>
+                </tr>
+                <tr>
+                  <td><code>items.contains("Notes")</code></td>
+                  <td>Check for an existing value.</td>
+                </tr>
+                <tr>
+                  <td><code>items.append(draft)</code></td>
+                  <td>Add the current draft at the end of the array.</td>
+                </tr>
+                <tr>
+                  <td><code>items.remove(at: i)</code></td>
+                  <td>Remove the entry at a valid zero-based index.</td>
+                </tr>
+                <tr>
+                  <td><code>items.removeAll()</code></td>
+                  <td>Clear the array.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="collections-copy-or-change-an-array">Copy or change an array</h2>
+          <p>
+            Methods that produce a new sequence leave the original order alone. For example, set
+            <code>queue = queue.sorted()</code> in a button action to store the sorted result.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>items.insert("Start", at: 0)</code></td>
+                  <td>Insert a new first entry in the existing array.</td>
+                </tr>
+                <tr>
+                  <td><code>items.append(contentsOf: more)</code></td>
+                  <td>Add the entries in another array.</td>
+                </tr>
+                <tr>
+                  <td><code>items.removeLast()</code></td>
+                  <td>Remove the last entry. Check <code>!items.isEmpty</code> first.</td>
+                </tr>
+                <tr>
+                  <td><code>items.sorted()</code> / <code>.reversed()</code></td>
+                  <td>Return a sorted or reversed copy.</td>
+                </tr>
+                <tr>
+                  <td><code>items.prefix(3)</code> / <code>.suffix(3)</code></td>
+                  <td>Return up to three entries from the beginning or the end.</td>
+                </tr>
+                <tr>
+                  <td><code>items.dropFirst()</code> / <code>.dropLast()</code></td>
+                  <td>Return a copy without the first or last entry.</td>
+                </tr>
+                <tr>
+                  <td><code>items.randomElement()</code></td>
+                  <td>Choose an entry. Check for an empty list first.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#state"><small>Previous</small><span>State and bindings</span></a
+            ><a href="#layout"><small>Next</small><span>Layout and styling</span></a>
+          </nav>
+        </article>
+
+        <article id="layout" data-title="Layout and styling" tabindex="-1">
+          <div class="category">LumaUI</div>
+          <h1>Arrange and style views</h1>
+          <p class="lead">
+            Build the layout from the outside in. Use stacks for placement, then apply modifiers to the view
+            they should affect.
+          </p>
+          <h2 id="layout-lay-out-a-row">Lay out a row</h2>
+          <p>
+            This example pairs a status dot with a label and a reading time. The horizontal spacer moves the
+            reading time to the trailing edge.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  var body: some View {
+    VStack(alignment: .leading, spacing: 16) {
+      Text("Reading list").font(.largeTitle).bold()
+      HStack(spacing: 12) {
+        Circle()
+          .fill(Color(hex: "#78B638"))
+          .frame(width: 12, height: 12)
+        Text("Chapter one")
+        Spacer()
+        Text("8 min").foregroundStyle(.secondary)
+      }
+      Divider()
+      Text("A short introduction").italic()
+      Spacer()
+    }
+    .padding(24)
+  }
+}</code></pre>
+          </div>
+          <h2 id="layout-containers">Containers</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>View</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>VStack</code></td>
+                  <td>
+                    Arrange children vertically. Try <code>alignment: .leading</code> for a shared left edge
+                    and <code>spacing: 12</code> for gaps.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>HStack</code></td>
+                  <td>Place children side by side. Use <code>Spacer()</code> to take up remaining space.</td>
+                </tr>
+                <tr>
+                  <td><code>ZStack</code></td>
+                  <td>Layer children back to front. Start with the background.</td>
+                </tr>
+                <tr>
+                  <td><code>Group</code></td>
+                  <td>Group related views in a body.</td>
+                </tr>
+                <tr>
+                  <td><code>ScrollView</code></td>
+                  <td>Let longer content scroll. Put a stack inside to set row spacing.</td>
+                </tr>
+                <tr>
+                  <td><code>List</code>, <code>Form</code>, <code>Section</code></td>
+                  <td>Display rows, group input controls or add headings to related content.</td>
+                </tr>
+                <tr>
+                  <td><code>Divider()</code></td>
+                  <td>Separate neighboring views with a line.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="layout-modifiers">Modifiers</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>.padding(16)</code></td>
+                  <td>Inset the contents. Padding the stack affects all of its children.</td>
+                </tr>
+                <tr>
+                  <td><code>.frame(width: 96, height: 44)</code></td>
+                  <td>Set dimensions in logical points. Check the result on a small phone.</td>
+                </tr>
+                <tr>
+                  <td><code>.font(.title)</code></td>
+                  <td>
+                    Choose a named size. For an explicit size, use
+                    <code>.font(.system(size: 20, weight: .bold))</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>.bold()</code>, <code>.italic()</code></td>
+                  <td>Emphasize text. You can also use <code>.fontWeight(.bold)</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>.foregroundColor(.primary)</code></td>
+                  <td>
+                    Set the text or symbol color. Try <code>.foregroundStyle(.secondary)</code> for supporting
+                    text.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>.background(.blue)</code></td>
+                  <td>Add a background. <code>.tint(.accentColor)</code> sets the accent on controls.</td>
+                </tr>
+                <tr>
+                  <td><code>.fill(Color(hex: "#77AA33"))</code></td>
+                  <td>
+                    Fill a <code>Circle</code>, <code>Rectangle</code> or <code>RoundedRectangle</code> with a
+                    six-digit RGB color.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>.cornerRadius(12)</code> / <code>.opacity(0.5)</code></td>
+                  <td>Round the corners or adjust opacity from 0 to 1.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="layout-make-a-row-fill-its-stack">Make a row fill its stack</h2>
+          <p>
+            The Checklist row uses <code>.frame(maxWidth: .infinity, alignment: .leading)</code>. The button
+            stretches across the available width while the label stays aligned with the start of the row. This
+            gives a short task title a larger tap target.
+          </p>
+          <p>
+            For side-specific spacing, use <code>.padding(.horizontal, 16)</code> or
+            <code>.padding(.top, 8)</code>. Try the smallest screen in the device menu and rotate to landscape
+            to check whether long labels fit.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#collections"><small>Previous</small><span>Lists and loops</span></a
+            ><a href="#controls"><small>Next</small><span>Controls and input</span></a>
+          </nav>
+        </article>
+
+        <article id="controls" data-title="Controls and input" tabindex="-1">
+          <div class="category">LumaUI</div>
+          <h1>Controls and input</h1>
+          <p class="lead">
+            A display view takes a value. An editable control needs a binding to the property it can update.
+          </p>
+          <h2 id="controls-a-reading-goal">A reading goal</h2>
+          <p>
+            Change the goal and move the slider. The progress indicator and status message read both values.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var goal = 10
+  @State private var pages = 2
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 18) {
+      Stepper("Goal: \(goal)", value: $goal, in: 1...50)
+      Slider(value: $pages, in: 0...50)
+      ProgressView(value: pages, total: goal)
+      Text(pages &gt;= goal ? "Goal reached" : "Keep reading")
+    }
+    .padding(24)
+  }
+}</code></pre>
+          </div>
+          <h2 id="controls-control-reference">Control reference</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>View</th>
+                  <th>Usage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Text</code></td>
+                  <td>Pass a literal, a string property or a string containing interpolated values.</td>
+                </tr>
+                <tr>
+                  <td><code>Label</code></td>
+                  <td>Use <code>Label("Read", systemImage: "book")</code> to pair a title and a symbol.</td>
+                </tr>
+                <tr>
+                  <td><code>Image</code></td>
+                  <td>
+                    Use <code>Image(systemName: "star")</code> for a named symbol or
+                    <code>Image("assets/cover.png")</code> for a local file.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Button</code></td>
+                  <td>
+                    Use <code>Button("Save") { save() }</code> or provide a custom <code>label:</code> block.
+                    Styles include <code>.plain</code>, <code>.bordered</code> and
+                    <code>.borderedProminent</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>TextField</code></td>
+                  <td>Bind a string with <code>text: $draft</code>. The first string is the prompt.</td>
+                </tr>
+                <tr>
+                  <td><code>SecureField</code></td>
+                  <td>
+                    Use a string binding just like TextField. Masking the display does not protect a stored
+                    value.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Toggle</code></td>
+                  <td>
+                    Connect a Boolean using <code>isOn: $enabled</code>. An action can also call
+                    <code>enabled.toggle()</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Slider</code> / <code>Stepper</code></td>
+                  <td>Bind a number through <code>value:</code>. Supply a range with <code>in:</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>ProgressView</code></td>
+                  <td>
+                    Pass a fraction as <code>value:</code>, or pass a value and a positive
+                    <code>total:</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Link</code></td>
+                  <td>Provide a label and an HTTPS destination. Test external opening on a device.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="controls-select-an-option-and-a-date">Select an option and a date</h2>
+          <p>
+            A <code>Picker</code> writes the selected row’s <code>.tag</code> into the bound property. Keep
+            the types consistent. Use numeric tags with a number, or string tags such as
+            <code>.tag("red")</code> with a string property. A <code>DatePicker</code> binds to a date string
+            in <code>YYYY-MM-DD</code> form.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var choice = 0
+  @State private var due = "2026-05-31"
+
+  var body: some View {
+    VStack(spacing: 20) {
+      Picker("Color", selection: $choice) {
+        Text("Red").tag(0)
+        Text("Blue").tag(1)
+      }
+      DatePicker("Due", selection: $due)
+      Text("Due: \(due)")
+    }
+    .padding(24)
+  }
+}</code></pre>
+          </div>
+          <h2 id="controls-guard-an-action">Guard an action</h2>
+          <p>
+            Use <code>.disabled(draft.isEmpty)</code> on a button to prevent an empty submission. For an
+            action on an existing view, attach <code>.onTapGesture { … }</code>. Use a labeled button when the
+            user needs an obvious action.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#layout"><small>Previous</small><span>Layout and styling</span></a
+            ><a href="#actions"><small>Next</small><span>Actions and functions</span></a>
+          </nav>
+        </article>
+
+        <article id="actions" data-title="Actions and functions" tabindex="-1">
+          <div class="category">LumaUI</div>
+          <h1>Actions and functions</h1>
+          <p class="lead">
+            Put a short action in a button. Give it a named function once several controls need it or the work
+            takes several steps.
+          </p>
+          <h2 id="actions-call-a-function">Call a function</h2>
+          <p>
+            Each tap adds a page, logs the new total and requests a light haptic. On the fifth page the app
+            asks the runtime to display an alert.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var pages = 0
+
+  func logPage() {
+    pages += 1
+    print(pages)
+    haptic(.light)
+    if pages == 5 {
+      alert("Five pages read")
+    }
+  }
+
+  var body: some View {
+    VStack(spacing: 16) {
+      Text("Pages: \(pages)").font(.title)
+      Button("Read a page") { logPage() }
+      Button("Share") { share("I read \(pages) pages") }
+        .disabled(pages == 0)
+    }
+  }
+}</code></pre>
+          </div>
+          <h2 id="actions-events-and-effects">Events and effects</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Action</th>
+                  <th>Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>print(value)</code></td>
+                  <td>Write a value to the preview console. Avoid logging sensitive information.</td>
+                </tr>
+                <tr>
+                  <td><code>haptic(.light)</code></td>
+                  <td>Request impact feedback. Hardware feedback needs a supported iPhone.</td>
+                </tr>
+                <tr>
+                  <td><code>share("A short note")</code></td>
+                  <td>Request the iOS share sheet with text.</td>
+                </tr>
+                <tr>
+                  <td><code>alert("Saved")</code></td>
+                  <td>Present a message.</td>
+                </tr>
+                <tr>
+                  <td><code>openURL("https://example.com")</code></td>
+                  <td>Request an external link. Use a destination you trust.</td>
+                </tr>
+                <tr>
+                  <td><code>.onAppear { … }</code></td>
+                  <td>
+                    Run an action when the view appears. Account for it running again on a later appearance.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The Windows preview can simulate or log device requests. Test haptics, links, alerts and sharing
+            on a signed device build.
+          </p>
+          <h2 id="actions-common-expressions">Common expressions</h2>
+          <p>
+            Use <code>min</code>, <code>max</code>, <code>abs</code>, <code>round</code>,
+            <code>floor</code> and <code>ceil</code> for numeric work. Strings support operations such as
+            <code>.contains("a")</code>, <code>.hasPrefix("A")</code> and <code>.uppercased()</code>. Use
+            <code>if</code> and <code>else</code> to branch on a comparison.
+          </p>
+          <h2 id="actions-text-and-numbers">Text and numbers</h2>
+          <p>
+            Trim text before checking for a blank entry. For example,
+            <code>.disabled(draft.trimmed().isEmpty)</code> also rejects a draft made entirely of spaces. To
+            keep the saved value clean, change the Add action to <code>tasks.append(draft.trimmed())</code>.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Expression</th>
+                  <th>Example result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>" Read ".trimmed()</code></td>
+                  <td>
+                    <code>"Read"</code>. The original string stays unchanged until you assign the result.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>"Read".uppercased()</code> / <code>.lowercased()</code></td>
+                  <td><code>"READ"</code> or <code>"read"</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>"new task".capitalized()</code></td>
+                  <td><code>"New Task"</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>"books".hasSuffix("s")</code></td>
+                  <td><code>true</code>. Use <code>.hasPrefix("b")</code> to check the other end.</td>
+                </tr>
+                <tr>
+                  <td><code>"ham,eggs".split(",")</code></td>
+                  <td>
+                    An array with two values. Join a list with <code>items.joined(separator: ", ")</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>Int(4.9)</code> / <code>Double("4.9")</code></td>
+                  <td><code>4</code> or <code>4.9</code>. Validate input separately.</td>
+                </tr>
+                <tr>
+                  <td><code>max(0, pages - 1)</code></td>
+                  <td>
+                    A page count that stays at or above zero. Guard division and remainder operations against
+                    a zero divisor.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#controls"><small>Previous</small><span>Controls and input</span></a
+            ><a href="#navigation"><small>Next</small><span>Navigation and tabs</span></a>
+          </nav>
+        </article>
+
+        <article id="navigation" data-title="Navigation and tabs" tabindex="-1">
+          <div class="category">LumaUI</div>
+          <h1>Navigation and tabs</h1>
+          <p class="lead">
+            Use a stack for a path into detail screens. Use a tab view to switch between independent parts of
+            an app.
+          </p>
+          <h2 id="navigation-a-two-tab-library">A two-tab library</h2>
+          <p>
+            Start on Books, open the first chapter and return to the library. Choose Goals to switch sections.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  var body: some View {
+    TabView {
+      NavigationStack {
+        VStack {
+          NavigationLink("Chapter one") {
+            Text("Start reading here")
+          }
+        }
+        .navigationTitle("Library")
+      }
+      .tabItem { Label("Books", systemImage: "book") }
+
+      Text("Reading goals")
+        .tabItem { Label("Goals", systemImage: "star") }
+    }
+  }
+}</code></pre>
+          </div>
+          <h2 id="navigation-place-each-modifier">Place each modifier</h2>
+          <ol>
+            <li>
+              Put the destination views inside <code>NavigationLink</code>. Wrap the source screen in
+              <code>NavigationStack</code>.
+            </li>
+            <li>Apply <code>.navigationTitle("Library")</code> to the content inside the stack.</li>
+            <li>
+              Add a <code>.tabItem</code> label to each top-level child of <code>TabView</code>. Keep related
+              navigation inside its own tab.
+            </li>
+          </ol>
+          <aside class="note">
+            The preview approximates navigation and tab bars. Check the native back gesture, system symbols
+            and safe areas on an iPhone.
+          </aside>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#actions"><small>Previous</small><span>Actions and functions</span></a
+            ><a href="#editor"><small>Next</small><span>Editor and preview</span></a>
+          </nav>
+        </article>
+
+        <article id="editor" data-title="Editor and preview" tabindex="-1">
+          <div class="category">Workspace</div>
+          <h1>Edit and preview</h1>
+          <p class="lead">
+            Keep the project tree on the left, your source in the center and the interactive preview on the
+            right. Resize the panes to suit your screen.
+          </p>
+          <h2 id="editor-find-and-edit-a-file">Find and edit a file</h2>
+          <p>
+            Use <kbd>Ctrl</kbd> + <kbd>P</kbd> to find a file or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> +
+            <kbd>F</kbd> to search project contents. As you type, press <kbd>Ctrl</kbd> + <kbd>Space</kbd> for
+            suggestions and <kbd>Tab</kbd> to accept one. Hover over a LumaUI view for help.
+          </p>
+          <p>
+            Drag tabs to reorder them. Middle-click to close one. Right-click for
+            <strong>Close Others</strong>, <strong>Close All</strong> and <strong>Reveal in Explorer</strong>.
+            Vanta remembers the open tabs and active file for each project.
+          </p>
+          <h2 id="editor-control-the-preview">Control the preview</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Control</th>
+                  <th>What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Live</strong> / Pause</td>
+                  <td>Hold updates while you edit. Resume to load the current code.</td>
+                </tr>
+                <tr>
+                  <td><strong>Stop</strong> / Run</td>
+                  <td>
+                    The red square ends the preview. The green play button starts it. Press F5 to run or
+                    reload.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Device menu</td>
+                  <td>
+                    Choose a screen size, then use the tools below the phone to rotate, zoom, fit or capture
+                    it.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Pane dividers</td>
+                  <td>Drag to resize or double-click to hide a pane. Use the toolbar to restore it.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            A reload can reset temporary state. If an edit breaks compilation, the preview can keep the last
+            working version visible. Fix the reported source error before relying on what you see.
+          </p>
+          <h2 id="editor-inspect-an-image">Inspect an image</h2>
+          <p>
+            Open a PNG, JPEG, GIF, WebP, AVIF, ICO or SVG in the project tree. Scroll to zoom, drag to pan and
+            double-click to alternate between fit and actual size. Use the grid control to check transparency.
+            Choose <strong>Edit SVG</strong> or <strong>Preview SVG</strong> to switch views. The preview
+            limit is 32 MB per image.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#navigation"><small>Previous</small><span>Navigation and tabs</span></a
+            ><a href="#design"><small>Next</small><span>Visual designer</span></a>
+          </nav>
+        </article>
+
+        <article id="design" data-title="Visual designer" tabindex="-1">
+          <div class="category">Workspace</div>
+          <h1>Edit a screen in Design</h1>
+          <p class="lead">
+            Design edits the LumaUI view tree. Use it to arrange a screen and then inspect the result in Code.
+          </p>
+          <figure>
+            <button type="button" class="stage" data-enlarge aria-label="Enlarge screenshot">
+              <img
+                loading="lazy"
+                src="../v2-designer.png"
+                width="1540"
+                height="964"
+                alt="The designer shows the view hierarchy and properties for the selected view."
+              />
+            </button>
+            <figcaption>
+              The designer shows the view hierarchy and properties for the selected view.
+            </figcaption>
+          </figure>
+          <h2 id="design-insert-a-view">Insert a view</h2>
+          <ol>
+            <li>
+              Open <code>ContentView.luma</code> in a Checklist project. Choose <strong>Design</strong>. If
+              the file has a syntax error, fix it in Code first.
+            </li>
+            <li>
+              Select the outer <code>VStack</code> and choose <strong>Text</strong> in the palette. The new
+              view is appended to the stack.
+            </li>
+            <li>
+              Select the new Text row. In the inspector, change <strong>Text</strong> to “Plan for this week”.
+              Press Enter or leave the field to apply the edit.
+            </li>
+            <li>
+              Move the new row just below the Today heading. Check the phone preview. Switch to
+              <strong>Code</strong> and locate the new <code>Text</code> declaration.
+            </li>
+          </ol>
+          <h2 id="design-move-or-remove-views">Move or remove views</h2>
+          <p>
+            Drag a palette item or an existing row into a stack. Drop above or below a row to place a sibling.
+            Use <strong>Move up</strong> and <strong>Move down</strong> for one position at a time.
+            <strong>Remove view</strong> removes the selected view. Use <strong>Undo</strong> or
+            <strong>Redo</strong> to reverse or restore an edit.
+          </p>
+          <h2 id="design-choose-the-right-editor">Choose the right editor</h2>
+          <p>
+            The inspector adapts to the selected type. For example, a button exposes its title and a text view
+            exposes its text. Change available properties such as color, padding and font. Choose
+            <strong>Show in code</strong> for the source behind that view.
+          </p>
+          <p>
+            Write conditions, bindings, reusable views and action logic in Code. A row inside
+            <code>ForEach</code> describes every generated item. Editing that declaration affects the whole
+            list.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#editor"><small>Previous</small><span>Editor and preview</span></a
+            ><a href="#debug"><small>Next</small><span>Debugging</span></a>
+          </nav>
+        </article>
+
+        <article id="debug" data-title="Debugging" tabindex="-1">
+          <div class="category">Workspace</div>
+          <h1>Debug an action</h1>
+          <p class="lead">
+            Pause an action in the Windows preview, inspect the state that drove it and follow the next
+            statement.
+          </p>
+          <figure>
+            <button type="button" class="stage" data-enlarge aria-label="Enlarge screenshot">
+              <img
+                loading="lazy"
+                src="../v2-debug.png"
+                width="1540"
+                height="964"
+                alt="The Debug view shows action statements, state and event history."
+              />
+            </button>
+            <figcaption>The Debug view shows action statements, state and event history.</figcaption>
+          </figure>
+          <h2 id="debug-set-a-breakpoint">Set a breakpoint</h2>
+          <ol>
+            <li>
+              Open the Checklist project. Choose <strong>Debug</strong> and locate
+              <code>tasks.append(draft)</code> in the Add action.
+            </li>
+            <li>
+              Click the action row or its line in the editor gutter to arm the breakpoint. Put breakpoints on
+              executable statements.
+            </li>
+            <li>
+              Type “Pack charger” into the phone’s text field. Press <strong>Add</strong> to run the action
+              and pause at the breakpoint.
+            </li>
+          </ol>
+          <h2 id="debug-step-and-inspect">Step and inspect</h2>
+          <p>
+            Look at <code>draft</code> and <code>tasks</code> in the state inspector. Press
+            <strong>Step</strong> to execute the append, then step through the line that clears the draft. Use
+            <strong>Resume</strong> to continue. Click the breakpoint again to disarm it.
+          </p>
+          <p>
+            Use the state editor to try a value without rewriting the initial declaration. Review the event
+            history for the order of actions. State edits affect the running preview. Changes to stored values
+            can persist after a reload.
+          </p>
+          <h2 id="debug-try-a-reproducible-case">Try a reproducible case</h2>
+          <p>
+            Replace a scratch project’s source with the example below. Break on <code>count += 1</code>. Set
+            the current count to 2 before the increment. Step through the print and comparison. Check the
+            console for the new value.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var count = 0
+
+  var body: some View {
+    VStack(spacing: 16) {
+      Text("Count: \(count)")
+      Button("Add") {
+        count += 1
+        print(count)
+        if count == 3 {
+          alert("Three taps")
+        }
+      }
+    }
+  }
+}</code></pre>
+          </div>
+          <h2 id="debug-distinguish-three-kinds-of-failure">Distinguish three kinds of failure</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symptom</th>
+                  <th>Where to look</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Source will not compile</td>
+                  <td>Open Problems with Ctrl+Shift+M. Fix the first reported file, line and column.</td>
+                </tr>
+                <tr>
+                  <td>An action produces the wrong result</td>
+                  <td>
+                    Use Debug, inspect the bindings and compare state before and after each statement. Check
+                    Console with Ctrl+J.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Only the iPhone build behaves differently</td>
+                  <td>
+                    Rebuild and sign the same revision. Check the physical device. The Windows debugger
+                    controls the preview, not a connected iPhone.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#design"><small>Previous</small><span>Visual designer</span></a
+            ><a href="#settings"><small>Next</small><span>Settings and keys</span></a>
+          </nav>
+        </article>
+
+        <article id="settings" data-title="Settings and keys" tabindex="-1">
+          <div class="category">Workspace</div>
+          <h1>Settings and shortcuts</h1>
+          <p class="lead">
+            Open Settings with Ctrl+Comma from the launcher or workspace. Press Ctrl+F inside the dialog to
+            search all categories.
+          </p>
+          <h2 id="settings-adjust-the-workspace">Adjust the workspace</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Options</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Editor</td>
+                  <td>Choose the font, size, line spacing, tab size, wrapping and auto save delay.</td>
+                </tr>
+                <tr>
+                  <td>Appearance</td>
+                  <td>
+                    Change line numbers, whitespace, indent guides, ligatures, the minimap and scrolling.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Code assistance</td>
+                  <td>
+                    Tune suggestions, their delay, inline previews, Tab completion and automatic pairs. Tag
+                    closing applies to markup such as JSX and HTML.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Live preview</td>
+                  <td>
+                    Choose the phone, startup behavior, reload delay, overlays, grid and console behavior.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Preferences stay on this PC. Use the reset arrow beside a changed setting or choose
+            <strong>Reset all</strong> and confirm. Set the app’s bundle ID and version separately in
+            <strong>Project → Project Settings</strong>.
+          </p>
+          <h2 id="settings-keyboard-shortcuts">Keyboard shortcuts</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Keys</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Ctrl+N</td>
+                  <td>Create a project on the launcher or a file in the workspace.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+Shift+N / Ctrl+O</td>
+                  <td>Create or open a project from the editor.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+Shift+W</td>
+                  <td>Save and return to the launcher.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+S / Ctrl+W</td>
+                  <td>Save all files or close the active tab.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+Tab</td>
+                  <td>Go to the next open file.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+Shift+Left / Right</td>
+                  <td>Move a focused tab one position.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+P / Ctrl+Shift+P</td>
+                  <td>Find a file or open the command palette.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+F / Ctrl+H</td>
+                  <td>Find or replace text in the editor.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+Shift+F</td>
+                  <td>Find text across files.</td>
+                </tr>
+                <tr>
+                  <td>Alt+Shift+F</td>
+                  <td>Format the active file.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+B / Ctrl+Alt+P</td>
+                  <td>Toggle the project tree or phone pane.</td>
+                </tr>
+                <tr>
+                  <td>F5 / Shift+F5</td>
+                  <td>Run or reload the preview, or stop it.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+J / Ctrl+Shift+M</td>
+                  <td>Open Console or Problems.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+Shift+G</td>
+                  <td>Share or push a project on GitHub.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+Shift+B</td>
+                  <td>Open the build dialog.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#debug"><small>Previous</small><span>Debugging</span></a
+            ><a href="#github"><small>Next</small><span>GitHub</span></a>
+          </nav>
+        </article>
+
+        <article id="github" data-title="GitHub" tabindex="-1">
+          <div class="category">Workspace</div>
+          <h1>Publish a project on GitHub</h1>
+          <p class="lead">
+            Projects stay on your PC unless you choose to publish. Each project has its own Git history and
+            remote.
+          </p>
+          <h2 id="github-connect-your-account">Connect your account</h2>
+          <p>
+            Select <strong>GitHub</strong> in the launcher or use <kbd>Ctrl</kbd> + <kbd>Shift</kbd> +
+            <kbd>G</kbd> in the workspace. Continue with your GitHub CLI account or choose
+            <strong>Sign in with GitHub</strong>. Follow the browser instructions for the displayed code.
+          </p>
+          <p>
+            The bundled GitHub CLI manages authentication. <strong>Disconnect</strong> removes the account
+            connection in Vanta and leaves the CLI session intact.
+          </p>
+          <h2 id="github-review-and-publish">Review and publish</h2>
+          <ol>
+            <li>
+              Open a trusted project. Choose <strong>Share project on GitHub</strong> or press Ctrl+Shift+G.
+            </li>
+            <li>
+              Create a repository or enter an existing <code>owner/repository</code>. New repositories default
+              to private. When connecting an existing one, use an empty repository or a compatible Git
+              history.
+            </li>
+            <li>
+              Review the destination, visibility, file list and any unpublished commits. Enter a one-line
+              commit message and publish.
+            </li>
+            <li>
+              For later changes, choose <strong>Push</strong>. The launcher shows the linked GitHub repository
+              and current branch. Click the repository to open it online.
+            </li>
+          </ol>
+          <aside class="note">
+            Keep keys and signing files outside the project. The file filters cannot detect all sensitive
+            information in ordinary source or erase past commits. Publishing a public repository makes its
+            history public.
+          </aside>
+          <h2 id="github-if-a-push-stops">If a push stops</h2>
+          <p>
+            A failed push leaves the local commit available to retry. If a file has changed since review,
+            refresh the list and inspect it again. Resolve partially staged files, unfinished merges, detached
+            HEAD or conflicting remote commits with Git. Vanta pushes over HTTPS without forcing updates.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#settings"><small>Previous</small><span>Settings and keys</span></a
+            ><a href="#build"><small>Next</small><span>Build an IPA</span></a>
+          </nav>
+        </article>
+
+        <article id="build" data-title="Build an IPA" tabindex="-1">
+          <div class="category">Build and ship</div>
+          <h1>Build an IPA on Windows</h1>
+          <p class="lead">
+            An IPA is the archive Vanta creates for an iPhone. Build an unsigned copy first to check packaging
+            without signing files.
+          </p>
+          <h2 id="build-check-project-settings">Check project settings</h2>
+          <p>
+            Open <strong>Project → Project Settings</strong>. Set a display name, a unique bundle ID such as
+            <code>com.example.today</code>, a three-part version, a build number and the app icon. Use a
+            bundle ID covered by your provisioning profile when signing.
+          </p>
+          <h2 id="build-package-the-app">Package the app</h2>
+          <ol>
+            <li>Save your files and resolve compiler errors in Problems. Test the actions in the preview.</li>
+            <li>
+              Select <strong>Build IPA</strong> or press Ctrl+Shift+B. Choose <strong>Unsigned IPA</strong>.
+              Check the output path and whether a previous archive will be replaced.
+            </li>
+            <li>
+              Start the build. Read the Build output if an error appears. When it completes, find the unsigned
+              IPA under <code>build</code> in the project tree. Reveal it in Explorer to see the actual file.
+            </li>
+          </ol>
+          <h2 id="build-what-the-package-contains">What the package contains</h2>
+          <p>
+            Vanta packages the compiled interface and actions, local resources, metadata and an arm64 iOS
+            host. LumaUI apps use UIKit and JavaScriptCore on the device.
+            <a href="#react">Legacy React apps</a> include a web bundle for a WebKit host.
+          </p>
+          <aside class="note">
+            An unsigned IPA is a build artifact. To run it on a standard iPhone, use the
+            <a href="#signing">signing workflow</a>. To extend the host or prepare an App Store release, use
+            <a href="#xcode">Xcode export</a>.
+          </aside>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#github"><small>Previous</small><span>GitHub</span></a
+            ><a href="#signing"><small>Next</small><span>Sign for a device</span></a>
+          </nav>
+        </article>
+
+        <article id="signing" data-title="Sign for a device" tabindex="-1">
+          <div class="category">Build and ship</div>
+          <h1>Sign an IPA for a device</h1>
+          <p class="lead">
+            Use a signing identity and provisioning profile you already control. Signing is separate from
+            packaging and installation.
+          </p>
+          <h2 id="signing-gather-the-files">Gather the files</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Input</th>
+                  <th>Check before building</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>.p12</code> or <code>.pfx</code></td>
+                  <td>
+                    The signing certificate and its matching private key are both present. A public
+                    certificate alone cannot sign a build.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Password</td>
+                  <td>
+                    Use the password set when the identity was exported. Leave it empty only for an
+                    unprotected identity.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>.mobileprovision</code></td>
+                  <td>
+                    Use a valid development or ad hoc profile for the signing team, certificate, app
+                    identifier and target device.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="signing-create-a-signed-package">Create a signed package</h2>
+          <ol>
+            <li>
+              Confirm the app’s bundle ID in Project Settings. Select the arrow beside
+              <strong>Build IPA</strong> and choose <strong>Signed IPA</strong>.
+            </li>
+            <li>
+              Choose the identity and matching profile. Enter the identity password if required. Check the
+              destination and start the build.
+            </li>
+            <li>
+              Find the signed IPA in the project’s <code>build</code> folder. Signed and unsigned files have
+              different names. Use a device installation workflow compatible with your Apple provisioning
+              method.
+            </li>
+          </ol>
+          <h2 id="signing-troubleshoot-signing">Troubleshoot signing</h2>
+          <p>
+            For an identity error, verify that the file contains the private key and the password belongs to
+            that file. For a profile error, check the expiration date, team, certificate and bundle ID. Check
+            device registration if the signed build fails to install.
+          </p>
+          <aside class="note">
+            Vanta does not issue certificates, enroll devices or install the IPA on your phone. Keep
+            identities, passwords and profiles private.
+          </aside>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#build"><small>Previous</small><span>Build an IPA</span></a
+            ><a href="#xcode"><small>Next</small><span>Export to Xcode</span></a>
+          </nav>
+        </article>
+
+        <article id="xcode" data-title="Export to Xcode" tabindex="-1">
+          <div class="category">Build and ship</div>
+          <h1>Continue in Xcode</h1>
+          <p class="lead">
+            Export a snapshot when you need Apple’s development tools, native SDK changes or distribution
+            through Apple.
+          </p>
+          <h2 id="xcode-export-on-windows">Export on Windows</h2>
+          <ol>
+            <li>
+              Save the project, verify the app icon and bundle ID, then choose
+              <strong>Build → Export Xcode Project</strong>.
+            </li>
+            <li>
+              Locate the new Xcode export folder under <code>build</code>. Copy the entire folder to your Mac,
+              including resources and project metadata.
+            </li>
+            <li>
+              Open the project in Xcode. Select your team, signing settings and destination. Build and test
+              with the appropriate Apple tooling.
+            </li>
+          </ol>
+          <h2 id="xcode-keep-the-two-copies-straight">Keep the two copies straight</h2>
+          <p>
+            The exported host and compiled project form a snapshot. Edits in Xcode do not flow back to
+            <code>.luma</code> source. Keep custom native changes under source control. When you export again,
+            review the new folder and merge changes deliberately.
+          </p>
+          <p>
+            For TestFlight or the App Store, use Xcode on macOS and follow Apple’s requirements for the target
+            release.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#signing"><small>Previous</small><span>Sign for a device</span></a
+            ><a href="#react"><small>Next</small><span>Existing React apps</span></a>
+          </nav>
+        </article>
+
+        <article id="react" data-title="Existing React apps" tabindex="-1">
+          <div class="category">Reference</div>
+          <h1>Open an existing React app</h1>
+          <p class="lead">
+            Vanta 2.0 keeps the React and TypeScript path for projects created with older versions. Opening a
+            project preserves its files.
+          </p>
+          <h2 id="react-recognize-a-web-project">Recognize a web project</h2>
+          <p>
+            Choose <strong>Open project</strong> and select the folder with <code>ios.json</code>. The web
+            entry point is <code>main.tsx</code>. Edit components such as <code>App.tsx</code> and styles in
+            <code>styles.css</code>. The compiler bundles the project with esbuild. Its iPhone host uses
+            WKWebView.
+          </p>
+          <p>
+            Start a separate LumaUI project if you want native UIKit controls. Adding a
+            <code>.luma</code> file is not a conversion tool. Keep a working copy while rebuilding views and
+            actions.
+          </p>
+          <h2 id="react-use-the-web-bridge">Use the web bridge</h2>
+          <p>
+            Import the built-in device module in a React component. Windows logs device requests in the
+            console. Test the actual haptic and share sheet on an iPhone.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ShareButton.tsx<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="plaintext">import { haptic, share } from 'vanta'
+
+export function ShareButton() {
+  return (
+    &lt;button onClick={() =&gt; {
+      haptic('light')
+      share('I finished my list')
+    }}&gt;
+      Share
+    &lt;/button&gt;
+  )
+}</code></pre>
+          </div>
+          <h2 id="react-add-a-browser-dependency">Add a browser dependency</h2>
+          <p>
+            React, React DOM and Lucide React are included. For another browser-compatible package, install
+            Node.js and npm on your PC. In a trusted project choose
+            <strong>Project → Open PowerShell Here</strong>. For example, install Day.js locally.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >PowerShell<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="plaintext">npm.cmd install --ignore-scripts dayjs</code></pre>
+          </div>
+          <p>
+            Choose <strong>Project → Refresh from Disk</strong>. The web compiler supports local browser
+            modules. Node-only APIs, native Node extensions and linked workspaces are unsupported. These
+            dependencies are separate from LumaUI.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#xcode"><small>Previous</small><span>Export to Xcode</span></a
+            ><a href="#limitations"><small>Next</small><span>Platform limits</span></a>
+          </nav>
+        </article>
+
+        <article id="limitations" data-title="Platform limits" tabindex="-1">
+          <div class="category">Reference</div>
+          <h1>What to test on an iPhone</h1>
+          <p class="lead">
+            Use the Windows preview to iterate quickly. Reserve time to test the signed app on the device it
+            will run on.
+          </p>
+          <h2 id="limitations-preview-and-device">Preview and device</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>What to expect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Preview</td>
+                  <td>
+                    Vanta runs a browser-based representation of your project. It cannot boot iOS or launch
+                    another IPA.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Native UI</td>
+                  <td>
+                    A LumaUI build runs UIKit controls and JavaScriptCore logic on the device. Fonts, symbol
+                    availability, layout, keyboard behavior and navigation can differ from the preview.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Stored data</td>
+                  <td>
+                    The Windows preview and your iPhone have separate data. Test a fresh install, a relaunch
+                    and an upgrade on the target device.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Device actions</td>
+                  <td>Verify haptics, alerts, external URLs and the share sheet on a physical iPhone.</td>
+                </tr>
+                <tr>
+                  <td>Debugging</td>
+                  <td>
+                    The debugger observes the running Windows preview. Use native tooling to diagnose iOS host
+                    issues.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="limitations-language-boundaries">Language boundaries</h2>
+          <p>
+            Vanta compiles its own LumaUI language. Similar SwiftUI syntax does not imply Swift compatibility.
+            Use the supported views, modifiers, state wrappers and actions in this reference. Swift packages,
+            arbitrary Apple frameworks and unlisted SwiftUI APIs require separate native development.
+          </p>
+          <h2 id="limitations-distribution-boundaries">Distribution boundaries</h2>
+          <p>
+            Windows builds produce local IPAs. A standard iPhone needs valid signing. For native SDK extension
+            work, Apple’s Simulator, TestFlight or App Store submission, use the
+            <a href="#xcode">Xcode export</a> on a Mac.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#react"><small>Previous</small><span>Existing React apps</span></a
+            ><a href="#troubleshooting"><small>Next</small><span>Troubleshooting</span></a>
+          </nav>
+        </article>
+
+        <article id="troubleshooting" data-title="Troubleshooting" tabindex="-1">
+          <div class="category">Reference</div>
+          <h1>Troubleshooting</h1>
+          <p class="lead">
+            Start with the earliest error in Problems or the Build output. Later errors can be side effects of
+            an earlier one.
+          </p>
+          <h2 id="troubleshooting-the-preview-shows-an-old-screen">The preview shows an old screen</h2>
+          <p>
+            Check whether the preview is paused or stopped. Resume it or press F5. Open Problems with
+            Ctrl+Shift+M and correct syntax errors. If an external editor changed files, preserve your unsaved
+            changes before choosing <strong>Project → Refresh from Disk</strong>.
+          </p>
+          <h2 id="troubleshooting-a-view-or-property-is-unknown">A view or property is unknown</h2>
+          <p>
+            Check the spelling, capitalization and argument names. Verify that each reusable view has one
+            declaration and that the file ends in <code>.luma</code>. For input controls, check the
+            <code>$</code> binding. Reduce the example to a single <a href="#language">counter</a>, then add
+            views one at a time.
+          </p>
+          <h2 id="troubleshooting-a-breakpoint-does-not-pause">A breakpoint does not pause</h2>
+          <p>
+            Choose an executable line in the correct action. Confirm that the latest source compiled. A
+            disabled button will not run its action. Resume any pending pause, then trigger the action in the
+            phone preview. See <a href="#debug">Debug an action</a>.
+          </p>
+          <h2 id="troubleshooting-an-ipa-will-not-install">An IPA will not install</h2>
+          <p>
+            Confirm you chose the signed output. Check the profile, device, signing team, certificate and
+            bundle identifier against the <a href="#signing">signing checklist</a>.
+          </p>
+          <h2 id="troubleshooting-report-a-problem">Report a problem</h2>
+          <p>
+            Search <a href="https://github.com/whimsyman/vanta-ide/issues">Vanta issues</a> or share a minimal
+            reproduction. Include Vanta and Windows versions, what you expected, the error and the steps to
+            reproduce it. Remove private paths, project data, passwords and signing files.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#limitations"><small>Previous</small><span>Platform limits</span></a>
+          </nav>
+        </article>
+      </main>
+      <nav class="toc" aria-label="On this page"></nav>
+    </div>
+    <dialog id="viewer" aria-label="Enlarged screenshot">
+      <div class="viewer-bar">
+        <span id="viewer-title"></span
+        ><button
+          type="button"
+          class="viewer-close"
+          aria-label="Close screenshot"
+          title="Close (Esc)"
+          autofocus
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="m5.5 5.5 13 13m0-13-13 13" /></svg>
+        </button>
+      </div>
+      <div class="viewer-canvas"><img alt="" /></div>
+    </dialog>
+    <dialog id="search-docs" aria-label="Search the documentation">
+      <div class="query-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+          <circle cx="10.5" cy="10.5" r="7.5" />
+          <path d="m16 16 5 5" /></svg
+        ><input
+          type="search"
+          aria-label="Search docs"
+          placeholder="Search guides and examples"
+          autocomplete="off"
+          spellcheck="false"
+          autofocus
+        /><button type="button" aria-label="Close search">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="m5.5 5.5 13 13m0-13-13 13" /></svg>
+        </button>
+      </div>
+      <div class="results" aria-live="polite"></div>
+      <div class="search-note"><kbd>↑</kbd><kbd>↓</kbd> Move <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
+    </dialog>
+  </body>
+</html>
