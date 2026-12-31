@@ -119,5 +119,6 @@ dialog img{max-width:none;width:calc(100vw - 24px);cursor:zoom-in}
 dialog img.full{width:auto;max-height:none}
 dialog button{position:fixed}
 }
-@media(max-width:370px){.views svg{display:none}}
+@media(max-width:465px){.views svg{display:none}.views{gap:clamp(10px,4.8vw,20px)}}
+@media(max-width:350px){.views{gap:12px}.views button{font-size:12px}}
 @media(prefers-reduced-motion: reduce){:root{scroll-behavior:auto}*{transition:none!important}}
