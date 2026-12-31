@@ -57,7 +57,7 @@ function route() {
     toc.append(link)
   }
   if (location.hash) next.focus({ preventScroll: true })
-  if (element?.tagName === 'H2') element.scrollIntoView({ block: 'start' })
+  if (element?.matches('h2,[data-symbol]')) element.scrollIntoView({ block: 'start' })
   else window.scrollTo(0, 0)
   previousSection = undefined
   outline()
@@ -78,11 +78,23 @@ const topics = articles.flatMap((article) => {
   const page = article.dataset.title
   const title = article.querySelector('h1').textContent
   const entries = [{ page, title, id: article.id, body: article.querySelector('.lead').textContent }]
+  for (const row of article.querySelectorAll('[data-symbol]')) {
+    entries.push({
+      page,
+      title: row.dataset.symbol,
+      id: row.id,
+      body: [...row.cells]
+        .map((cell) => cell.textContent.trim())
+        .join(' — ')
+        .replace(/\s+/g, ' '),
+      symbol: true,
+    })
+  }
   for (const heading of article.querySelectorAll('h2')) {
     let node = heading.nextElementSibling
     const parts = []
     while (node && !node.matches('h2,nav')) {
-      parts.push(node.innerText || node.textContent)
+      if (!node.matches('.symbol-index')) parts.push(node.textContent.trim())
       node = node.nextElementSibling
     }
     entries.push({
@@ -104,7 +116,11 @@ function highlight(index) {
 }
 function search() {
   const term = query.value.toLowerCase().trim()
-  const words = term.split(/\s+/)
+  const words = term
+    .replace(/[(){}:$,]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
   results.replaceChildren()
   const ranked = topics
     .map((item) => {
@@ -114,7 +130,10 @@ function search() {
       const text = [heading, label, body].join(' ')
       if (!term) return { item, score: articles.some((a) => a.id === item.id) ? 1 : 0 }
       if (!words.every((word) => text.includes(word))) return { item, score: 0 }
+      const exact = item.symbol && words[0]?.replace(/^\./, '') === heading.replace(/^\./, '')
       const score =
+        (exact ? 180 : 0) +
+        (item.symbol && heading.includes(words[0]) ? 28 : 0) +
         (heading.includes(term) ? 60 : 0) +
         (label === term ? 30 : 0) +
         (body.includes(term) ? 12 : 0) +
@@ -172,7 +191,10 @@ query.onkeydown = (e) => {
 }
 document.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return
-  if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || e.key === '/') {
+  if (
+    ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') ||
+    (e.key === '/' && !e.target.closest('input,select,textarea'))
+  ) {
     e.preventDefault()
     openSearch()
   }
@@ -181,3 +203,104 @@ document.addEventListener('keydown', (e) => {
     browse.focus()
   }
 })
+
+function setupPlayground() {
+  const lab = document.querySelector('#lab')
+  const example = document.querySelector('#style-lab .listing code')
+  const sample = lab.querySelector('#try-button')
+  const tally = lab.querySelector('#tap-count')
+  const contrast = lab.querySelector('#contrast')
+  const warning = lab.querySelector('.fit-warning')
+  const generate = ({ label, ink, fill, size, weight, width, height, radius }) => `import LumaUI
+
+struct ContentView: View {
+  @State private var taps = 0
+
+  var body: some View {
+    VStack(spacing: 18) {
+      Text("Taps: \\(taps)")
+        .font(.headline)
+        .foregroundColor(.white)
+      Button(${JSON.stringify(label)}) { taps += 1 }
+        .font(.system(size: ${size}, weight: .${weight}))
+        .frame(width: ${width}, height: ${height})
+        .foregroundColor(Color(hex: "${ink}"))
+        .background(Color(hex: "${fill}"))
+        .cornerRadius(${radius})
+    }
+    .screenBackground(Color(hex: "#101114"))
+    .preferredColorScheme(.dark)
+  }
+}`
+  const brightness = (hex) => {
+    const [r, g, b] = hex
+      .slice(1)
+      .match(/../g)
+      .map((pair) => {
+        const v = parseInt(pair, 16) / 255
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  let taps = 0
+  function refresh() {
+    const spec = Object.fromEntries(new FormData(lab))
+    spec.label = spec.label.trim() || 'Add one'
+    for (const key of ['fill', 'ink']) spec[key] = spec[key].toUpperCase()
+    for (const input of lab.querySelectorAll('input[type=color],input[type=range]')) {
+      if (input.nextElementSibling !== document.activeElement)
+        input.nextElementSibling.value = spec[input.name]
+    }
+    const { ink, fill, weight, size, width, height, radius } = spec
+    sample.textContent = spec.label
+    sample.style.color = ink
+    sample.style.backgroundColor = fill
+    sample.style.fontWeight = { regular: 400, medium: 500, semibold: 600, bold: 700 }[weight]
+    sample.style.fontSize = size + 'px'
+    sample.style.width = width + 'px'
+    sample.style.height = height + 'px'
+    sample.style.borderRadius = radius + 'px'
+    const a = brightness(fill),
+      b = brightness(ink)
+    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    contrast.value = 'Contrast ' + ratio.toFixed(2) + ':1'
+    const notes = []
+    if ([...lab.querySelectorAll('.mix input[type=text]')].some((h) => !h.value || !h.validity.valid))
+      notes.push('Enter six hex digits, such as #C4FA56. The last valid color stays in use.')
+    if (ratio < 4.5)
+      notes.push('Try a lighter label or darker fill, or reverse the pair, to increase contrast.')
+    if (sample.scrollWidth > sample.clientWidth)
+      notes.push('The label may clip. Shorten it, increase the width or reduce the font size.')
+    warning.textContent = notes.join(' ')
+    warning.hidden = !notes.length
+    example.textContent = generate(spec)
+    highlightLuma(example)
+  }
+  lab.hidden = false
+  sample.onclick = () => {
+    tally.value = 'Taps: ' + ++taps
+  }
+  for (const hex of lab.querySelectorAll('.mix input[type=text]')) {
+    const picker = hex.previousElementSibling
+    hex.oninput = () => {
+      if (hex.value && hex.validity.valid) picker.value = '#' + hex.value.replace('#', '')
+    }
+    hex.onblur = () => {
+      hex.value = picker.value.toUpperCase()
+      refresh()
+    }
+    hex.onfocus = () => hex.select()
+  }
+  lab.oninput = refresh
+  lab.onsubmit = (e) => e.preventDefault()
+  lab.onreset = () => {
+    taps = 0
+    tally.value = 'Taps: 0'
+    requestAnimationFrame(refresh)
+  }
+  new ResizeObserver(() => {
+    if (lab.clientWidth) refresh()
+  }).observe(lab.querySelector('.swatch'))
+  refresh()
+}
+setupPlayground()

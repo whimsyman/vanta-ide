@@ -11,16 +11,16 @@
     <meta name="theme-color" content="#0d0f11" />
     <link rel="canonical" href="https://vanta.justloofy.dev/" />
     <meta property="og:title" content="Vanta — Build iPhone apps on Windows" />
-    <meta property="og:image" content="https://vanta.justloofy.dev/v2-editor.png" />
+    <meta property="og:image" content="https://vanta.justloofy.dev/v21-editor.png" />
     <meta
       property="og:description"
-      content="Write LumaUI, design screens and build iPhone apps on Windows."
+      content="Write LumaUI, test screen sizes and build iPhone apps on Windows."
     />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="mono.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="site.css?v=2.0.0" />
-    <script src="site.js?v=2.0.0" defer></script>
+    <link rel="stylesheet" href="site.css?v=2.1.0" />
+    <script src="site.js?v=2.1.0" defer></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -44,20 +44,20 @@
     <main id="main">
       <section class="wrap hero">
         <div class="intro">
-          <a class="version" href="https://github.com/whimsyman/vanta-ide/releases/tag/v2.0.0"
-            ><span>Vanta 2.0</span> Introducing LumaUI
+          <a class="version" href="https://github.com/whimsyman/vanta-ide/releases/tag/v2.1.0"
+            ><span>Vanta 2.1</span> New in LumaUI
             <svg viewBox="0 0 24 24" aria-hidden="true" class="ico small">
               <path d="M4 12h16m-7-7 7 7-7 7" /></svg
           ></a>
           <h1>Build iPhone apps<br />on Windows<span>.</span></h1>
           <p>
-            Write LumaUI, design screens and build an IPA from your PC. Your app runs on iPhone with native
-            UIKit controls.
+            Write LumaUI, preview your app on different screen sizes and build an IPA from your PC. On iPhone,
+            your app uses native UIKit controls.
           </p>
           <div class="cta">
             <a
               class="download"
-              href="https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe"
+              href="https://github.com/whimsyman/vanta-ide/releases/download/v2.1.0/Vanta-Setup-2.1.0-x64.exe"
               ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
                 <path
                   fill="currentColor"
@@ -73,7 +73,7 @@
           <div class="platform">
             Windows 10 / 11 · x64
             <a
-              href="https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe.sha256"
+              href="https://github.com/whimsyman/vanta-ide/releases/download/v2.1.0/Vanta-Setup-2.1.0-x64.exe.sha256"
               >SHA-256</a
             >
           </div>
@@ -127,7 +127,7 @@ struct ContentView: View {
               id="tab-editor"
               aria-selected="true"
               aria-controls="screen"
-              data-image="v2-editor.png"
+              data-image="v21-editor.png"
               data-alt="Vanta editing ContentView.luma with the Today checklist in the phone preview"
               data-info="Edit ContentView.luma and try your changes in the interactive phone preview."
               data-link="first-app"
@@ -138,19 +138,34 @@ struct ContentView: View {
             </button>
             <button
               role="tab"
-              id="tab-designer"
+              id="tab-styling"
               aria-selected="false"
               aria-controls="screen"
               tabindex="-1"
-              data-image="v2-designer.png"
-              data-alt="Vanta designer with the view hierarchy and property inspector"
-              data-info="Arrange views and edit their properties in Design. Switch back to Code to see your changes."
-              data-link="design"
+              data-image="v21-styling.png"
+              data-alt="Tide in Vanta with a mint curve on the Monterey Bay screen"
+              data-info="Tide uses gradients, custom paths and a note sheet. The readings are sample data."
+              data-link="tide"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <path d="M3 9h18M10 9v12" /></svg
-              >Design
+                <path d="M3 14c5-13 9 13 18-6M3 21h18M3 4v17" /></svg
+              >Custom UI
+            </button>
+            <button
+              role="tab"
+              id="tab-devices"
+              aria-selected="false"
+              aria-controls="screen"
+              tabindex="-1"
+              data-image="v21-devices.png"
+              data-alt="Phone preview menu for choosing an iPhone screen size"
+              data-info="Choose a phone size, rotate the preview and check how the layout adapts."
+              data-link="devices"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <rect x="6" y="2" width="12" height="20" rx="3" />
+                <path d="M10 5h4m-3 14h2" /></svg
+              >Devices
             </button>
             <button
               role="tab"
@@ -158,7 +173,7 @@ struct ContentView: View {
               aria-selected="false"
               aria-controls="screen"
               tabindex="-1"
-              data-image="v2-debug.png"
+              data-image="v21-debug.png"
               data-alt="Vanta debugger showing state and events for the Today app"
               data-info="Set a breakpoint, trigger an action and step through its state changes."
               data-link="debug"
@@ -181,7 +196,7 @@ struct ContentView: View {
           <button type="button" class="stage" data-enlarge aria-label="View full screenshot">
             <img
               id="demo"
-              src="v2-editor.png"
+              src="v21-editor.png"
               width="1540"
               height="964"
               fetchpriority="high"
@@ -191,11 +206,18 @@ struct ContentView: View {
           <figcaption>
             <span aria-live="polite"
               >Edit ContentView.luma and try your changes in the interactive phone preview.</span
-            ><a href="docs/#first-app"
-              >View guide
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico small">
-                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-            ></a>
+            >
+            <div class="caption-actions">
+              <a href="Tide.zip" download hidden class="tide-download"
+                ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                >Download Tide.zip</a
+              ><a class="guide" href="docs/#first-app"
+                >View guide
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico small">
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </div>
           </figcaption>
         </figure>
       </section>
@@ -213,12 +235,12 @@ struct ContentView: View {
             <p>
               Run the
               <a
-                href="https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe"
+                href="https://github.com/whimsyman/vanta-ide/releases/download/v2.1.0/Vanta-Setup-2.1.0-x64.exe"
                 >Windows installer</a
               >
               and open Vanta from Start. The installer is unsigned. Check the download against its
               <a
-                href="https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe.sha256"
+                href="https://github.com/whimsyman/vanta-ide/releases/download/v2.1.0/Vanta-Setup-2.1.0-x64.exe.sha256"
                 >SHA-256 checksum</a
               >.
             </p>
@@ -227,7 +249,7 @@ struct ContentView: View {
             <h3>Open the checklist</h3>
             <p>
               Choose <strong>New project</strong> and give it a name. In <code>ContentView.luma</code>, change
-              the heading from “Today” to “This week”. Add a task in the preview and check it off.
+              the heading from “Today” to “This week”. Add a task in the preview and tap it to remove it.
             </p>
           </li>
           <li>
@@ -255,6 +277,14 @@ struct ContentView: View {
               LumaUI is Vanta’s own language. Its syntax borrows from SwiftUI. The Windows compiler prepares
               the interface and actions for an arm64 iOS host. On iPhone, UIKit draws the controls and
               JavaScriptCore runs the app logic. LumaUI screens use no web view.
+            </p>
+          </details>
+          <details>
+            <summary>How can I style my app?</summary>
+            <p>
+              Try the <a href="docs/#style-lab">button playground</a>. Pick colors, adjust the font, size and
+              corner radius, then copy a complete screen into <code>ContentView.luma</code>. The
+              <a href="docs/#reference">LumaUI reference</a> covers controls, styling and actions.
             </p>
           </details>
           <details>

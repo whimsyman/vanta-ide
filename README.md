@@ -1,15 +1,15 @@
 # Vanta for Windows
 
-Build iPhone apps on a Windows PC. Vanta 2.0 includes the LumaUI editor, a visual designer, an interactive phone preview, an action debugger and an IPA builder.
+Build iPhone apps on a Windows PC. Vanta 2.1 includes the LumaUI editor, an interactive phone preview with multiple screen sizes, an action debugger and an IPA builder.
 
-**[Download Vanta 2.0.0 for Windows x64](https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe)** · [SHA-256 checksum](https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe.sha256) · [Website](https://vanta.justloofy.dev/) · [Documentation](https://vanta.justloofy.dev/docs/) · [All releases](https://github.com/whimsyman/vanta-ide/releases)
+**[Download Vanta 2.1.0 for Windows x64](https://github.com/whimsyman/vanta-ide/releases/download/v2.1.0/Vanta-Setup-2.1.0-x64.exe)** · [SHA-256 checksum](https://github.com/whimsyman/vanta-ide/releases/download/v2.1.0/Vanta-Setup-2.1.0-x64.exe.sha256) · [Website](https://vanta.justloofy.dev/) · [Documentation](https://vanta.justloofy.dev/docs/) · [All releases](https://github.com/whimsyman/vanta-ide/releases)
 
-![Vanta editing ContentView.luma with the Today checklist running in the phone preview](docs/v2-editor.png)
+![Vanta editing ContentView.luma with the Today checklist running in the phone preview](docs/v21-editor.png)
 
 ## Install
 
-1. Download **Vanta-Setup-2.0.0-x64.exe** and the matching checksum on Windows 10 or 11 x64. Close Vanta before upgrading.
-2. The Windows installer is unsigned. Check the download by running `Get-FileHash .\Vanta-Setup-2.0.0-x64.exe -Algorithm SHA256` in PowerShell from the download folder. Compare the full hash with the checksum.
+1. Download **Vanta-Setup-2.1.0-x64.exe** and the matching checksum on Windows 10 or 11 x64. Close Vanta before upgrading.
+2. The Windows installer is unsigned. Check the download by running `Get-FileHash .\Vanta-Setup-2.1.0-x64.exe -Algorithm SHA256` in PowerShell from the download folder. Compare the full hash with the checksum.
 3. Run setup, choose whether to add a desktop shortcut and open Vanta from Start. Setup installs it for the current Windows account.
 
 Updates and uninstalling preserve your projects and preferences. To remove Vanta, find it under **Settings → Apps** in Windows.
@@ -38,11 +38,16 @@ struct ContentView: View {
 }
 ```
 
-Use **Design** to arrange views and edit properties. In **Debug**, place a breakpoint on an action, trigger it in the phone preview and step through the state changes.
+Choose a [phone size](https://vanta.justloofy.dev/docs/#devices) and try your layout in portrait and landscape. Open **Debug** from the left rail with **Ctrl+Shift+D**. Place the cursor on `count += 1` and press **F9** to set a breakpoint. Tap **Add**, press **F10** to step and **F8** to resume.
 
 - [First app](https://vanta.justloofy.dev/docs/#first-app) · [LumaUI basics](https://vanta.justloofy.dev/docs/#language) · [State and bindings](https://vanta.justloofy.dev/docs/#state)
-- [Designer walkthrough](https://vanta.justloofy.dev/docs/#design) · [Debugging](https://vanta.justloofy.dev/docs/#debug) · [Settings and shortcuts](https://vanta.justloofy.dev/docs/#settings)
+- [LumaUI reference](https://vanta.justloofy.dev/docs/#reference) · [Button playground](https://vanta.justloofy.dev/docs/#style-lab) · [Colors and gradients](https://vanta.justloofy.dev/docs/#colors)
+- [Debugging](https://vanta.justloofy.dev/docs/#debug) · [Settings and shortcuts](https://vanta.justloofy.dev/docs/#settings)
 - [Build an IPA](https://vanta.justloofy.dev/docs/#build) · [Sign for a device](https://vanta.justloofy.dev/docs/#signing) · [Export to Xcode](https://vanta.justloofy.dev/docs/#xcode)
+
+## Try Tide
+
+[Download Tide.zip](https://vanta.justloofy.dev/Tide.zip) and extract it. Choose **Open project** and select the extracted folder containing `ios.json`. Follow the [Tide walkthrough](https://vanta.justloofy.dev/docs/#tide) to edit a custom chart and a field note sheet. The chart uses fixed sample readings and provides no current forecast.
 
 ## Build and test
 

@@ -1,7 +1,7 @@
 // Highlight only whole tokens in the static examples. Copy the source exactly as written.
 const token =
   /\/\/.*|"(?:[^"\\]|\\.)*"|@\w+|\b(?:import|private|struct|let|var|some|func|in|if|else|return)\b|\b(?:true|false|\d+(?:\.\d+)?)\b|\b[A-Z]\w*/g
-for (const block of document.querySelectorAll('pre .luma')) {
+function highlightLuma(block) {
   const source = block.textContent
   block.replaceChildren()
   source.split('\n').forEach((text, i) => {
@@ -30,6 +30,7 @@ for (const block of document.querySelectorAll('pre .luma')) {
     block.append(row)
   })
 }
+document.querySelectorAll('pre .luma').forEach(highlightLuma)
 for (const button of document.querySelectorAll('[data-copy]')) {
   const code = button.parentElement.parentElement.querySelector('pre code')
   const original = button.innerHTML
@@ -77,7 +78,8 @@ function display(tab) {
   demo.alt = tab.dataset.alt
   demo.src = tab.dataset.image
   panel.querySelector('figcaption span').textContent = tab.dataset.info
-  panel.querySelector('figcaption a').href = 'docs/#' + tab.dataset.link
+  panel.querySelector('.guide').href = 'docs/#' + tab.dataset.link
+  panel.querySelector('.tide-download').hidden = tab.dataset.link !== 'tide'
 }
 tabs.forEach((tab, i) => {
   tab.onclick = () => display(tab)

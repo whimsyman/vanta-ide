@@ -6,16 +6,16 @@
     <title>Vanta documentation — LumaUI for iPhone</title>
     <meta
       name="description"
-      content="Install Vanta on Windows, learn the LumaUI language, use the visual designer and debugger, and build and sign your iPhone app."
+      content="Install Vanta on Windows, learn the LumaUI language, style your app and debug actions, and build and sign your iPhone app."
     />
     <meta name="theme-color" content="#0d0f11" />
     <link rel="canonical" href="https://vanta.justloofy.dev/docs/" />
     <link rel="icon" href="../mark.svg" />
     <link rel="preload" href="../inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../site.css?v=2.0.0" />
-    <link rel="stylesheet" href="docs.css?v=2.0.0" />
-    <script src="../site.js?v=2.0.0" defer></script>
-    <script src="docs.js?v=2.0.0" defer></script>
+    <link rel="stylesheet" href="../site.css?v=2.1.0" />
+    <link rel="stylesheet" href="docs.css?v=2.1.0" />
+    <script src="../site.js?v=2.1.0" defer></script>
+    <script src="docs.js?v=2.1.0" defer></script>
   </head>
   <body class="manual">
     <a class="skip" href="#reader">Skip to content</a>
@@ -38,7 +38,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" class="ico small"><path d="M6 18 18 6M6 6h12v12" /></svg
         ></a>
         <a
-          href="https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe"
+          href="https://github.com/whimsyman/vanta-ide/releases/download/v2.1.0/Vanta-Setup-2.1.0-x64.exe"
           class="nav-dl"
           ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
             <path
@@ -53,7 +53,7 @@
         <button aria-expanded="false" aria-controls="contents">
           <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M3 6h18M3 12h18M3 18h18" /></svg
           >Browse docs</button
-        ><span>Vanta 2.0</span>
+        ><span>Vanta 2.1</span>
       </div>
     </header>
     <div class="docwrap pages">
@@ -61,18 +61,29 @@
         <div>
           <strong>Get started</strong><a href="#introduction">Overview</a
           ><a href="#installation">Installation</a><a href="#first-app">Your first app</a
-          ><a href="#projects">Projects and files</a>
+          ><a href="#projects">Projects and files</a><a href="#tide">Tide sample project</a>
         </div>
         <div>
-          <strong>LumaUI</strong><a href="#language">Language basics</a><a href="#state">State and bindings</a
-          ><a href="#collections">Lists and loops</a><a href="#layout">Layout and styling</a
-          ><a href="#controls">Controls and input</a><a href="#actions">Actions and functions</a
+          <strong>LumaUI</strong><a href="#reference">API reference</a><a href="#language">Language basics</a
+          ><a href="#state">State and bindings</a><a href="#collections">Lists and loops</a
+          ><a href="#data">Dictionaries and filters</a><a href="#network">JSON and HTTPS</a>
+        </div>
+        <div>
+          <strong>Style and layout</strong><a href="#style-lab">Button playground</a
+          ><a href="#layout">Stacks and frames</a><a href="#scroll">Scroll views and grids</a
+          ><a href="#colors">Colors and gradients</a><a href="#text">Text and fonts</a
+          ><a href="#shapes">Shapes and images</a><a href="#paths">Paths and charts</a
+          ><a href="#effects">Borders and motion</a>
+        </div>
+        <div>
+          <strong>Controls and events</strong><a href="#buttons">Buttons and links</a
+          ><a href="#inputs">Text fields</a><a href="#controls">Pickers and values</a
+          ><a href="#events">Gestures and callbacks</a><a href="#actions">Actions and functions</a
           ><a href="#navigation">Navigation and tabs</a>
         </div>
         <div>
-          <strong>Workspace</strong><a href="#editor">Editor and preview</a
-          ><a href="#design">Visual designer</a><a href="#debug">Debugging</a
-          ><a href="#settings">Settings and keys</a><a href="#github">GitHub</a>
+          <strong>Workspace</strong><a href="#editor">Editor and preview</a><a href="#devices">Phone sizes</a
+          ><a href="#debug">Debugging</a><a href="#settings">Settings and keys</a><a href="#github">GitHub</a>
         </div>
         <div>
           <strong>Build and ship</strong><a href="#build">Build an IPA</a
@@ -116,7 +127,7 @@
             <button type="button" class="stage" data-enlarge aria-label="Enlarge screenshot">
               <img
                 loading="lazy"
-                src="../v2-editor.png"
+                src="../v21-editor.png"
                 width="1540"
                 height="964"
                 alt="A Checklist project open in Vanta with a LumaUI editor and interactive preview."
@@ -139,13 +150,19 @@
           </p>
           <h2 id="introduction-choose-a-starting-point">Choose a starting point</h2>
           <p>
-            If you’re new to the language, try the <a href="#first-app">Checklist walkthrough</a>, then change
-            the <a href="#language">counter example</a>. If you prefer working visually, open
-            <a href="#design">Design</a> and move a view in the tree. To follow a tap through the app, use
-            <a href="#debug">Debug</a>.
+            Follow the <a href="#first-app">Checklist walkthrough</a>, then edit the
+            <a href="#language">counter example</a>. In the <a href="#style-lab">button playground</a>, choose
+            a palette and adjust the size. Copy the result into a scratch project to try it at
+            <a href="#devices">different phone sizes</a>.
           </p>
           <p>
-            Vanta 2.0 can also open <a href="#react">existing React projects</a>. These keep their original
+            To work through a finished screen, download the <a href="#tide">Tide sample project</a>. To look
+            up a view or modifier, browse the <a href="#reference">LumaUI reference</a>. Press
+            <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>/</kbd> to search by name, including names such as
+            <code>.screenBackground</code>. To follow a tap through your app, open <a href="#debug">Debug</a>.
+          </p>
+          <p>
+            Vanta 2.1 can also open <a href="#react">existing React projects</a>. These keep their original
             web-based runtime.
           </p>
           <aside class="note">
@@ -167,12 +184,12 @@
           <p>
             On Windows 10 or 11 x64, download the
             <a
-              href="https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe"
-              >Vanta 2.0.0 installer</a
+              href="https://github.com/whimsyman/vanta-ide/releases/download/v2.1.0/Vanta-Setup-2.1.0-x64.exe"
+              >Vanta 2.1.0 installer</a
             >
             and the
             <a
-              href="https://github.com/whimsyman/vanta-ide/releases/download/v2.0.0/Vanta-Setup-2.0.0-x64.exe.sha256"
+              href="https://github.com/whimsyman/vanta-ide/releases/download/v2.1.0/Vanta-Setup-2.1.0-x64.exe.sha256"
               >matching SHA-256 file</a
             >. The installer has no Windows publisher signature. If Windows shows an unknown publisher
             warning, check the source and file before deciding whether to run it.
@@ -191,7 +208,7 @@
             </div>
             <pre
               tabindex="0"
-            ><code class="plaintext">Get-FileHash .\Vanta-Setup-2.0.0-x64.exe -Algorithm SHA256</code></pre>
+            ><code class="plaintext">Get-FileHash .\Vanta-Setup-2.1.0-x64.exe -Algorithm SHA256</code></pre>
           </div>
           <p>
             Compare the entire hash with the value in the checksum file. Letter case does not matter. If the
@@ -248,18 +265,6 @@
               <strong>Documents → Vanta Projects</strong>. Choose <strong>Create project</strong>.
             </li>
           </ol>
-          <figure>
-            <button type="button" class="stage" data-enlarge aria-label="Enlarge screenshot">
-              <img
-                loading="lazy"
-                src="../v2-new.png"
-                width="820"
-                height="605"
-                alt="The project form shows the destination folder before you create it."
-              />
-            </button>
-            <figcaption>The project form shows the destination folder before you create it.</figcaption>
-          </figure>
           <h2 id="first-app-make-a-visible-change">Make a visible change</h2>
           <p>
             Open <code>ContentView.luma</code>. Find <code>Text("Today")</code> and replace the quoted value
@@ -273,8 +278,9 @@
           <h2 id="first-app-follow-a-tap">Follow a tap</h2>
           <p>
             Type a task into <strong>New task</strong>. The field writes through <code>$draft</code>. The Add
-            button uses <code>.disabled(draft.isEmpty)</code> to prevent an empty task. Press
-            <strong>Add</strong> to append the draft and clear the field.
+            button uses <code>.disabled(draft.trimmed().isEmpty)</code> to prevent an empty task. Press
+            <strong>Add</strong> or Return. The button and <code>.onSubmit</code> both call
+            <code>addTask()</code>, which trims the text, appends the task and clears the field.
           </p>
           <p>
             The starter uses <code>@AppStorage("tasks")</code> for the list and <code>@State</code> for the
@@ -362,6 +368,275 @@
           </aside>
           <nav class="adjacent" aria-label="Related pages">
             <a href="#first-app"><small>Previous</small><span>Your first app</span></a
+            ><a href="#tide"><small>Next</small><span>Tide sample project</span></a>
+          </nav>
+        </article>
+
+        <article id="tide" data-title="Tide sample project" tabindex="-1">
+          <div class="category">Get started</div>
+          <h1>Build a tide chart</h1>
+          <p class="lead">
+            Open a complete two-file LumaUI project and follow a chart from its drawing commands to the phone
+            preview. Tide uses fixed example readings for Monterey Bay. It provides no current forecast.
+          </p>
+          <div class="guide-links">
+            <a href="../Tide.zip" download
+              ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+              >Download Tide.zip
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+            ><a href="#paths"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="M3 14c5-13 9 13 18-6M3 21h18M3 4v17" /></svg
+              >Learn to draw paths
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+          <figure>
+            <button type="button" class="stage" data-enlarge aria-label="Enlarge screenshot">
+              <img
+                loading="lazy"
+                src="../v21-styling.png"
+                width="1540"
+                height="964"
+                alt="The Tide sample uses a gradient background, a layered chart and an editable field note."
+              />
+            </button>
+            <figcaption>
+              The Tide sample uses a gradient background, a layered chart and an editable field note.
+            </figcaption>
+          </figure>
+          <h2 id="tide-run-the-sample">Run the sample</h2>
+          <ol>
+            <li>
+              Download <strong>Tide.zip</strong>. In Explorer, right-click the archive and choose
+              <strong>Extract All</strong>. Keep the extracted files together.
+            </li>
+            <li>
+              Open Vanta and choose <strong>Open project</strong>. Select the extracted folder that contains
+              <code>ios.json</code>.
+            </li>
+            <li>
+              Choose a large phone in the preview. Press <kbd>F5</kbd> to run. Tap
+              <strong>Add field note</strong>, enter a short note and toggle Favorite.
+            </li>
+            <li>
+              Close the sheet with <strong>Done</strong>. The label now reads
+              <strong>Edit field note</strong>. Reopen the sheet to see the current note.
+            </li>
+          </ol>
+          <h2 id="tide-find-the-drawing">Find the drawing</h2>
+          <p>
+            Open <code>TideChart.luma</code>. Its <a href="#api-ZStack">ZStack</a> draws the layers back to
+            front.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Grid lines</td>
+                  <td>
+                    The first Path moves the pen between horizontal rules. The move starts a new segment
+                    without joining the rules.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Shaded area</td>
+                  <td>
+                    A series of cubic curves connects the high and low points. Two straight lines extend the
+                    shape to the bottom of the frame. Closing and filling it creates the tinted area.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Trace</td>
+                  <td>
+                    The next Path repeats the curves with a mint stroke. Change its
+                    <code>lineWidth</code> from 3 to 5. If you move a control point, update the corresponding
+                    point in the fill too.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Current marker</td>
+                  <td>
+                    Two circles use the same <code>.offset</code>. The larger, translucent circle creates a
+                    halo around the small white center.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The chart uses a fixed 350 × 158 point frame. Test a smaller <a href="#devices">phone size</a> and
+            check the margins. If shrinking the frame, adjust the drawing coordinates and marker together. For
+            a shorter example driven by an array, see <a href="#paths">the reading chart</a>.
+          </p>
+          <h2 id="tide-change-the-palette">Change the palette</h2>
+          <p>
+            In <code>ContentView.luma</code>, find <code>.screenBackground</code>. The vertical gradient
+            paints the whole canvas. Try changing its first stop from <code>#184567</code> to
+            <code>#312C61</code>. The button has its own horizontal gradient and a
+            <code>.clipShape(Capsule())</code> mask. See <a href="#colors">Colors and gradients</a>.
+          </p>
+          <h2 id="tide-keep-a-note-after-a-restart">Keep a note after a restart</h2>
+          <p>
+            The example uses <code>@State</code> for the note. To keep it locally, replace its declaration
+            with <code>@AppStorage("fieldNote") var note = ""</code>. Write a note, reload the app and open
+            the sheet again. The preview and iPhone keep separate copies. See
+            <a href="#state">State and storage</a>.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#projects"><small>Previous</small><span>Projects and files</span></a
+            ><a href="#reference"><small>Next</small><span>API reference</span></a>
+          </nav>
+        </article>
+
+        <article id="reference" data-title="API reference" tabindex="-1">
+          <div class="category">LumaUI</div>
+          <h1>LumaUI reference</h1>
+          <p class="lead">
+            Select a name to see its arguments, behavior and a nearby example. Press Ctrl+K to search by name
+            or task.
+          </p>
+          <div class="guide-links">
+            <a href="#style-lab"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >Button playground
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="M4 12h16m-7-7 7 7-7 7" /></svg></a
+            ><a href="#colors"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >Colors and gradients
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+          <h2 id="reference-views-and-containers">Views and containers</h2>
+          <div class="symbol-index">
+            <a href="#api-AsyncImage">AsyncImage</a><a href="#api-Button">Button</a
+            ><a href="#api-Capsule">Capsule</a><a href="#api-CGPoint">CGPoint</a
+            ><a href="#api-Circle">Circle</a><a href="#api-Color">Color</a
+            ><a href="#api-DatePicker">DatePicker</a><a href="#api-DisclosureGroup">DisclosureGroup</a
+            ><a href="#api-Divider">Divider</a><a href="#api-Ellipse">Ellipse</a
+            ><a href="#api-EmptyView">EmptyView</a><a href="#api-ForEach">ForEach</a
+            ><a href="#api-Form">Form</a><a href="#api-Gauge">Gauge</a><a href="#api-Grid">Grid</a
+            ><a href="#api-GridRow">GridRow</a><a href="#api-Group">Group</a
+            ><a href="#api-GroupBox">GroupBox</a><a href="#api-HStack">HStack</a><a href="#api-Image">Image</a
+            ><a href="#api-Label">Label</a><a href="#api-LabeledContent">LabeledContent</a
+            ><a href="#api-LazyVGrid">LazyVGrid</a><a href="#api-LinearGradient">LinearGradient</a
+            ><a href="#api-Link">Link</a><a href="#api-List">List</a
+            ><a href="#api-NavigationLink">NavigationLink</a><a href="#api-NavigationStack">NavigationStack</a
+            ><a href="#api-Path">Path</a><a href="#api-Picker">Picker</a
+            ><a href="#api-ProgressView">ProgressView</a><a href="#api-Rectangle">Rectangle</a
+            ><a href="#api-RoundedRectangle">RoundedRectangle</a><a href="#api-ScrollView">ScrollView</a
+            ><a href="#api-Section">Section</a><a href="#api-SecureField">SecureField</a
+            ><a href="#api-ShareLink">ShareLink</a><a href="#api-Slider">Slider</a
+            ><a href="#api-Spacer">Spacer</a><a href="#api-Stepper">Stepper</a
+            ><a href="#api-TabView">TabView</a><a href="#api-Text">Text</a
+            ><a href="#api-TextEditor">TextEditor</a><a href="#api-TextField">TextField</a
+            ><a href="#api-Toggle">Toggle</a><a href="#api-VStack">VStack</a><a href="#api-ZStack">ZStack</a>
+          </div>
+          <h2 id="reference-modifiers-and-methods">Modifiers and methods</h2>
+          <div class="symbol-index">
+            <a href="#api-accentColor">.accentColor</a
+            ><a href="#api-accessibilityLabel">.accessibilityLabel</a><a href="#api-addCurve">.addCurve</a
+            ><a href="#api-addLine">.addLine</a><a href="#api-addQuadCurve">.addQuadCurve</a
+            ><a href="#api-animation">.animation</a
+            ><a href="#api-autocorrectionDisabled">.autocorrectionDisabled</a
+            ><a href="#api-background">.background</a><a href="#api-bold">.bold</a
+            ><a href="#api-border">.border</a><a href="#api-buttonStyle">.buttonStyle</a
+            ><a href="#api-clipped">.clipped</a><a href="#api-clipShape">.clipShape</a
+            ><a href="#api-closeSubpath">.closeSubpath</a><a href="#api-cornerRadius">.cornerRadius</a
+            ><a href="#api-datePickerStyle">.datePickerStyle</a><a href="#api-disabled">.disabled</a
+            ><a href="#api-fill">.fill</a><a href="#api-filter">.filter</a
+            ><a href="#api-firstIndex">.firstIndex</a><a href="#api-font">.font</a
+            ><a href="#api-fontWeight">.fontWeight</a><a href="#api-foregroundColor">.foregroundColor</a
+            ><a href="#api-foregroundStyle">.foregroundStyle</a><a href="#api-frame">.frame</a
+            ><a href="#api-hidden">.hidden</a><a href="#api-id">.id</a><a href="#api-italic">.italic</a
+            ><a href="#api-keyboardType">.keyboardType</a><a href="#api-labelsHidden">.labelsHidden</a
+            ><a href="#api-lineLimit">.lineLimit</a><a href="#api-lineSpacing">.lineSpacing</a
+            ><a href="#api-map">.map</a><a href="#api-monospacedDigit">.monospacedDigit</a
+            ><a href="#api-move">.move</a><a href="#api-multilineTextAlignment">.multilineTextAlignment</a
+            ><a href="#api-navigationTitle">.navigationTitle</a><a href="#api-offset">.offset</a
+            ><a href="#api-onAppear">.onAppear</a><a href="#api-onChange">.onChange</a
+            ><a href="#api-onLongPressGesture">.onLongPressGesture</a><a href="#api-onSubmit">.onSubmit</a
+            ><a href="#api-onTapGesture">.onTapGesture</a><a href="#api-opacity">.opacity</a
+            ><a href="#api-overlay">.overlay</a><a href="#api-padding">.padding</a
+            ><a href="#api-pickerStyle">.pickerStyle</a
+            ><a href="#api-preferredColorScheme">.preferredColorScheme</a
+            ><a href="#api-replacingOccurrences">.replacingOccurrences</a
+            ><a href="#api-resizable">.resizable</a><a href="#api-reversed">.reversed</a
+            ><a href="#api-rotationEffect">.rotationEffect</a><a href="#api-scaledToFill">.scaledToFill</a
+            ><a href="#api-scaledToFit">.scaledToFit</a><a href="#api-scaleEffect">.scaleEffect</a
+            ><a href="#api-screenBackground">.screenBackground</a><a href="#api-shadow">.shadow</a
+            ><a href="#api-sheet">.sheet</a><a href="#api-sorted">.sorted</a
+            ><a href="#api-strikethrough">.strikethrough</a><a href="#api-stroke">.stroke</a
+            ><a href="#api-submitLabel">.submitLabel</a><a href="#api-sum">.sum</a
+            ><a href="#api-tabItem">.tabItem</a><a href="#api-tag">.tag</a
+            ><a href="#api-textCase">.textCase</a><a href="#api-textFieldStyle">.textFieldStyle</a
+            ><a href="#api-textInputAutocapitalization">.textInputAutocapitalization</a
+            ><a href="#api-tint">.tint</a><a href="#api-tracking">.tracking</a
+            ><a href="#api-underline">.underline</a>
+          </div>
+          <h2 id="reference-actions-and-json">Actions and JSON</h2>
+          <div class="symbol-index">
+            <a href="#api-alert">alert</a><a href="#api-copy">copy</a><a href="#api-decodeJSON">decodeJSON</a
+            ><a href="#api-encodeJSON">encodeJSON</a><a href="#api-getJSON">getJSON</a
+            ><a href="#api-haptic">haptic</a><a href="#api-openURL">openURL</a
+            ><a href="#api-postJSON">postJSON</a><a href="#api-print">print</a><a href="#api-share">share</a>
+          </div>
+          <h2 id="reference-language-essentials">Language essentials</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Guide</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Define a screen</td>
+                  <td><a href="#language">View declarations, expressions and conditions</a></td>
+                </tr>
+                <tr>
+                  <td>Store and share values</td>
+                  <td><a href="#state">State, bindings and app storage</a></td>
+                </tr>
+                <tr>
+                  <td>Work with collections</td>
+                  <td>
+                    <a href="#collections">Records, arrays and ranges</a> ·
+                    <a href="#data">Dictionaries and filters</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Calculate and convert</td>
+                  <td><a href="#actions">Functions, text and numbers</a></td>
+                </tr>
+                <tr>
+                  <td>Load remote data</td>
+                  <td><a href="#network">GET, POST and JSON</a></td>
+                </tr>
+                <tr>
+                  <td>Find an error</td>
+                  <td>
+                    <a href="#debug">Breakpoints and inspection</a> ·
+                    <a href="#troubleshooting">Troubleshooting</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#tide"><small>Previous</small><span>Tide sample project</span></a
             ><a href="#language"><small>Next</small><span>Language basics</span></a>
           </nav>
         </article>
@@ -505,7 +780,7 @@ struct ContentView: View {
 }</code></pre>
           </div>
           <nav class="adjacent" aria-label="Related pages">
-            <a href="#projects"><small>Previous</small><span>Projects and files</span></a
+            <a href="#reference"><small>Previous</small><span>API reference</span></a
             ><a href="#state"><small>Next</small><span>State and bindings</span></a>
           </nav>
         </article>
@@ -814,16 +1089,461 @@ struct ContentView: View {
           </div>
           <nav class="adjacent" aria-label="Related pages">
             <a href="#state"><small>Previous</small><span>State and bindings</span></a
-            ><a href="#layout"><small>Next</small><span>Layout and styling</span></a>
+            ><a href="#data"><small>Next</small><span>Dictionaries and filters</span></a>
           </nav>
         </article>
 
-        <article id="layout" data-title="Layout and styling" tabindex="-1">
+        <article id="data" data-title="Dictionaries and filters" tabindex="-1">
           <div class="category">LumaUI</div>
-          <h1>Arrange and style views</h1>
+          <h1>Dictionaries and filters</h1>
           <p class="lead">
-            Build the layout from the outside in. Use stacks for placement, then apply modifiers to the view
-            they should affect.
+            A dictionary maps string keys to values. Store a list of dictionaries when you need to accept
+            variable fields, for example when displaying a JSON response.
+          </p>
+          <h2 id="data-read-and-update-values">Read and update values</h2>
+          <p>
+            Write <code>[:]</code> for an empty dictionary. A value such as
+            <code>["title": "A walk", "read": false]</code> has two fields with different types. For a simple
+            key, read <code>book.title</code> or <code>book["title"]</code>. Use
+            <code>book["title"] ?? "Untitled"</code> to handle a missing field. In an action, write
+            <code>book["read"] = true</code>.
+          </p>
+          <p>
+            The screen below filters a shelf by the read flag, then calculates the total number of pages
+            across <em>all</em> books. Tap Finish both. The list grows, but the total stays at 20.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var books = [
+    ["title": "Field notes", "read": true, "pages": 12],
+    ["title": "Birds at dusk", "read": false, "pages": 8]
+  ]
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 12) {
+      Text("Finished").font(.title).bold()
+      ForEach(books.filter { b in b.read }, id: \.title) { book in
+        Text(book.title)
+      }
+      Text("Pages in shelf: \(books.map { b in b.pages }.sum())")
+      Button("Finish both") {
+        books[1]["read"] = true
+      }
+    }
+    .padding(24)
+  }
+}</code></pre>
+          </div>
+          <h2 id="data-transform-a-collection">Transform a collection</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol=".filter" id="api-filter">
+                  <td><code>books.filter { book in book.read }</code></td>
+                  <td>
+                    Returns entries for which the expression is true. The parameter names one entry at a time.
+                  </td>
+                </tr>
+                <tr data-symbol=".map" id="api-map">
+                  <td><code>books.map { book in book.pages }</code></td>
+                  <td>Returns a new array containing the expression result for each item.</td>
+                </tr>
+                <tr data-symbol=".sum" id="api-sum">
+                  <td><code>pages.sum()</code></td>
+                  <td>Adds a numeric array. Map each record to its numeric value before summing.</td>
+                </tr>
+                <tr data-symbol=".sorted" id="api-sorted">
+                  <td><code>books.sorted(by: "title")</code></td>
+                  <td>
+                    Returns a sorted copy using the named field. For numbers or strings use
+                    <code>items.sorted()</code>.
+                  </td>
+                </tr>
+                <tr data-symbol=".reversed" id="api-reversed">
+                  <td><code>items.reversed()</code></td>
+                  <td>
+                    Returns the entries in reverse order. Chain after <code>.sorted()</code> for descending
+                    order.
+                  </td>
+                </tr>
+                <tr data-symbol=".firstIndex" id="api-firstIndex">
+                  <td><code>titles.firstIndex(of: "A walk")</code></td>
+                  <td>
+                    Returns the first matching zero-based position. Provide a fallback with
+                    <code>?? -1</code> and check for a valid index before indexing.
+                  </td>
+                </tr>
+                <tr data-symbol=".replacingOccurrences" id="api-replacingOccurrences">
+                  <td><code>title.replacingOccurrences(of: "-", with: " ")</code></td>
+                  <td>Returns text with each literal match replaced. Assign the result to keep it.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="data-edit-the-original-row">Edit the original row</h2>
+          <p>
+            Filtering or sorting changes row positions. Do not use the index of a filtered row to remove the
+            same index from the source array. Keep a unique identifier and find the matching source row, or
+            iterate over the source’s <code>.indices</code> and conditionally include rows. See
+            <a href="#collections">editable records</a>.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#collections"><small>Previous</small><span>Lists and loops</span></a
+            ><a href="#network"><small>Next</small><span>JSON and HTTPS</span></a>
+          </nav>
+        </article>
+
+        <article id="network" data-title="JSON and HTTPS" tabindex="-1">
+          <div class="category">LumaUI</div>
+          <h1>JSON and HTTPS</h1>
+          <p class="lead">
+            Fetch a JSON object, submit a small form and keep loading and failure states visible. Requests run
+            asynchronously. Give each request dedicated state for its result, progress and error message.
+          </p>
+          <h2 id="network-read-a-json-response">Read a JSON response</h2>
+          <p>
+            Replace the placeholder URL with an HTTPS endpoint you control that returns an object such as
+            <code>{"title":"Morning notes"}</code>. The example.com address illustrates the URL format. It
+            does not host the sample data. Use a test service and harmless values.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var post = [:]
+  @State private var busy = false
+  @State private var message = ""
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 14) {
+      Text("Latest post").font(.title).bold()
+      Button("Fetch post") {
+        getJSON("https://example.com/post.json",
+          into: $post, loading: $busy, error: $message)
+      }
+      .disabled(busy)
+
+      if busy {
+        Text("Loading…")
+      } else {
+        if !message.isEmpty {
+          Text(message).foregroundColor(.red)
+        } else {
+          Text(post["title"] ?? "No post yet")
+        }
+      }
+    }
+    .padding(20)
+  }
+}</code></pre>
+          </div>
+          <p>
+            Tap Fetch post. The button disables while waiting. After success the title appears. A missing
+            title uses the fallback. A failed request displays the error message. For a top-level JSON array,
+            initialize the result as <code>[]</code> and render it with <a href="#api-ForEach">ForEach</a>.
+          </p>
+          <h2 id="network-send-a-json-body">Send a JSON body</h2>
+          <p>
+            Use a test endpoint that accepts <code>POST</code> with an object and returns the created object
+            as JSON. The submit action builds a dictionary containing the trimmed title. The request
+            serializes it for you.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var title = ""
+  @State private var result = [:]
+  @State private var busy = false
+  @State private var message = ""
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 14) {
+      TextField("Title", text: $title)
+      Button(busy ? "Sending…" : "Send") {
+        postJSON("https://example.com/posts",
+          body: ["title": title.trimmed()],
+          into: $result, loading: $busy, error: $message)
+      }
+      .disabled(busy || title.trimmed().isEmpty)
+      if !message.isEmpty {
+        Text(message)
+      } else {
+        Text(result["title"] ?? "")
+      }
+    }
+    .padding(20)
+  }
+}</code></pre>
+          </div>
+          <h2 id="network-request-arguments">Request arguments</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="getJSON" id="api-getJSON">
+                  <td><code>getJSON(url, into: $post, loading: $busy, error: $message)</code></td>
+                  <td>
+                    The first argument is the final HTTPS address. Bind <code>into:</code> to the response
+                    value, <code>loading:</code> to a Boolean and <code>error:</code> to a string. All three
+                    bindings are required.
+                  </td>
+                </tr>
+                <tr data-symbol="postJSON" id="api-postJSON">
+                  <td>
+                    <code>postJSON(url, body: draft, into: $post, loading: $busy, error: $message)</code>
+                  </td>
+                  <td>
+                    Sends a JSON value. Supply <code>body:</code> as an object, array or scalar. Pre-encoding
+                    it would send the JSON text as a string.
+                  </td>
+                </tr>
+                <tr data-symbol="encodeJSON" id="api-encodeJSON">
+                  <td><code>encodeJSON(post)</code></td>
+                  <td>
+                    Returns a JSON string from a value. Helpful for inspecting a small example with no private
+                    data.
+                  </td>
+                </tr>
+                <tr data-symbol="decodeJSON" id="api-decodeJSON">
+                  <td><code>decodeJSON(source) ?? [:]</code></td>
+                  <td>
+                    Parses JSON text. Malformed JSON produces a null value. Choose an appropriate fallback,
+                    such as an empty dictionary or array.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="network-handle-completion">Handle completion</h2>
+          <p>
+            Use the bound values to drive the interface. The statement after the request can run before the
+            response arrives. On success the runtime decodes the response into the result binding. HTTP 204
+            gives a null value. A failed request sets the error string and can leave the previous result
+            intact. Check the error first.
+          </p>
+          <p>
+            A newer request targeting the same state can supersede an earlier one. Use different result,
+            loading and error properties for independent requests.
+          </p>
+          <h2 id="network-limits-and-troubleshooting">Limits and troubleshooting</h2>
+          <ol>
+            <li>
+              Use the final HTTPS URL without embedded credentials. Use an endpoint that returns data
+              directly. Keep keys and private tokens out of the app and the URL.
+            </li>
+            <li>
+              Keep JSON requests and responses within 2 MiB. The native image loader accepts up to 8 MiB. Use
+              a smaller image or a paginated endpoint for larger content.
+            </li>
+            <li>
+              Check the HTTP status and confirm the body is JSON. An HTML sign-in or error page cannot be
+              decoded as an object.
+            </li>
+            <li>
+              Test offline behavior, a slow response and a failed response on the target phone. In the Windows
+              preview, the server must also allow the browser request under its CORS policy. Both environments
+              omit cookies and reject redirects.
+            </li>
+          </ol>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#data"><small>Previous</small><span>Dictionaries and filters</span></a
+            ><a href="#style-lab"><small>Next</small><span>Button playground</span></a>
+          </nav>
+        </article>
+
+        <article id="style-lab" data-title="Button playground" tabindex="-1">
+          <div class="category">Style and layout</div>
+          <h1>Button playground</h1>
+          <p class="lead">
+            Change the label, colors and dimensions, then press the button. Copy the generated
+            ContentView.luma into a scratch project to try the whole screen in Vanta.
+          </p>
+          <form id="lab" hidden autocomplete="off">
+            <div class="lab-bar">
+              <span>Preview</span><output id="contrast"></output><button type="reset">Reset</button>
+            </div>
+            <div class="swatch">
+              <output id="tap-count">Taps: 0</output><button type="button" id="try-button">Add one</button>
+            </div>
+            <div class="tweaks">
+              <label
+                >Button label<input
+                  type="text"
+                  name="label"
+                  value="Add one"
+                  placeholder="Add one"
+                  maxlength="32"
+                  spellcheck="false"
+              /></label>
+              <label
+                >Weight<select name="weight">
+                  <option value="regular">Regular</option>
+                  <option value="medium">Medium</option>
+                  <option value="semibold" selected>Semibold</option>
+                  <option value="bold">Bold</option>
+                </select></label
+              >
+              <div>
+                <label for="hex-fill">Background</label>
+                <div class="mix">
+                  <input aria-label="Background picker" name="fill" type="color" value="#C4FA56" /><input
+                    type="text"
+                    id="hex-fill"
+                    value="#C4FA56"
+                    aria-label="Background hex"
+                    spellcheck="false"
+                    maxlength="7"
+                    pattern="#?[a-fA-F0-9]{6}"
+                    title="Use a six-digit hex color"
+                  />
+                </div>
+              </div>
+              <div>
+                <label for="hex-ink">Text color</label>
+                <div class="mix">
+                  <input aria-label="Text color picker" name="ink" type="color" value="#132104" /><input
+                    type="text"
+                    id="hex-ink"
+                    value="#132104"
+                    aria-label="Text color hex"
+                    spellcheck="false"
+                    maxlength="7"
+                    pattern="#?[a-fA-F0-9]{6}"
+                    title="Use a six-digit hex color"
+                  />
+                </div>
+              </div>
+              <label class="slide"
+                ><span>Font size</span><input name="size" type="range" min="12" max="28" value="17" /><output
+                  >17</output
+                ></label
+              ><label class="slide"
+                ><span>Radius</span><input name="radius" type="range" min="0" max="32" value="14" /><output
+                  >14</output
+                ></label
+              >
+              <label class="slide"
+                ><span>Width</span><input name="width" type="range" min="84" max="260" value="184" /><output
+                  >184</output
+                ></label
+              ><label class="slide"
+                ><span>Height</span><input name="height" type="range" min="40" max="84" value="50" /><output
+                  >50</output
+                ></label
+              >
+            </div>
+            <div class="fit-warning" role="status" hidden></div>
+          </form>
+          <h2 id="style-lab-copy-this-screen">Copy this screen</h2>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var taps = 0
+
+  var body: some View {
+    VStack(spacing: 18) {
+      Text("Taps: \(taps)")
+        .font(.headline)
+        .foregroundColor(.white)
+      Button("Add one") { taps += 1 }
+        .font(.system(size: 17, weight: .semibold))
+        .frame(width: 184, height: 50)
+        .foregroundColor(Color(hex: "#132104"))
+        .background(Color(hex: "#C4FA56"))
+        .cornerRadius(14)
+    }
+    .screenBackground(Color(hex: "#101114"))
+    .preferredColorScheme(.dark)
+  }
+}</code></pre>
+          </div>
+          <p>
+            The preview here illustrates a button in a browser. The generated source is a complete LumaUI
+            view. Try a narrow <a href="#devices">phone size</a> and verify the result on a device. UIKit can
+            measure text differently.
+          </p>
+          <h2 id="style-lab-adapt-an-existing-button">Adapt an existing button</h2>
+          <ol>
+            <li>
+              Copy just the modifiers from <code>.font</code> through <code>.cornerRadius</code>. Keep your
+              current button title and action.
+            </li>
+            <li>
+              Choose a flexible width with <code>.frame(maxWidth: .infinity, height: 50)</code> if the same
+              button appears on different screens.
+            </li>
+            <li>
+              For an icon and text together, follow the <a href="#buttons">custom label example</a>. To change
+              the full canvas, see <a href="#colors">screen colors</a>.
+            </li>
+          </ol>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#network"><small>Previous</small><span>JSON and HTTPS</span></a
+            ><a href="#layout"><small>Next</small><span>Stacks and frames</span></a>
+          </nav>
+        </article>
+
+        <article id="layout" data-title="Stacks and frames" tabindex="-1">
+          <div class="category">Style and layout</div>
+          <h1>Stacks, spacing and frames</h1>
+          <p class="lead">
+            Lay out a screen in logical points. Start with a stack for the main axis, then set spacing inside
+            it and padding around the content.
           </p>
           <h2 id="layout-lay-out-a-row">Lay out a row</h2>
           <p>
@@ -863,104 +1583,105 @@ struct ContentView: View {
   }
 }</code></pre>
           </div>
-          <h2 id="layout-containers">Containers</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>View</th>
-                  <th>Purpose</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>VStack</code></td>
-                  <td>
-                    Arrange children vertically. Try <code>alignment: .leading</code> for a shared left edge
-                    and <code>spacing: 12</code> for gaps.
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>HStack</code></td>
-                  <td>Place children side by side. Use <code>Spacer()</code> to take up remaining space.</td>
-                </tr>
-                <tr>
-                  <td><code>ZStack</code></td>
-                  <td>Layer children back to front. Start with the background.</td>
-                </tr>
-                <tr>
-                  <td><code>Group</code></td>
-                  <td>Group related views in a body.</td>
-                </tr>
-                <tr>
-                  <td><code>ScrollView</code></td>
-                  <td>Let longer content scroll. Put a stack inside to set row spacing.</td>
-                </tr>
-                <tr>
-                  <td><code>List</code>, <code>Form</code>, <code>Section</code></td>
-                  <td>Display rows, group input controls or add headings to related content.</td>
-                </tr>
-                <tr>
-                  <td><code>Divider()</code></td>
-                  <td>Separate neighboring views with a line.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <h2 id="layout-modifiers">Modifiers</h2>
-          <div class="table-wrap">
+          <h2 id="layout-stacks-and-alignment">Stacks and alignment</h2>
+          <div class="table-wrap api">
             <table>
               <thead>
                 <tr>
                   <th>Example</th>
-                  <th>Effect</th>
+                  <th>How it works</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><code>.padding(16)</code></td>
-                  <td>Inset the contents. Padding the stack affects all of its children.</td>
-                </tr>
-                <tr>
-                  <td><code>.frame(width: 96, height: 44)</code></td>
-                  <td>Set dimensions in logical points. Check the result on a small phone.</td>
-                </tr>
-                <tr>
-                  <td><code>.font(.title)</code></td>
+                <tr data-symbol="VStack" id="api-VStack">
+                  <td><code>VStack(alignment: .leading, spacing: 12) { … }</code></td>
                   <td>
-                    Choose a named size. For an explicit size, use
-                    <code>.font(.system(size: 20, weight: .bold))</code>.
+                    Arranges children top to bottom. Use <code>.leading</code>, <code>.center</code> or
+                    <code>.trailing</code> across the column. Spacing is the gap between adjacent children.
                   </td>
                 </tr>
-                <tr>
-                  <td><code>.bold()</code>, <code>.italic()</code></td>
-                  <td>Emphasize text. You can also use <code>.fontWeight(.bold)</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>.foregroundColor(.primary)</code></td>
+                <tr data-symbol="HStack" id="api-HStack">
+                  <td><code>HStack(alignment: .top, spacing: 8) { … }</code></td>
                   <td>
-                    Set the text or symbol color. Try <code>.foregroundStyle(.secondary)</code> for supporting
-                    text.
+                    Arranges children side by side. Use <code>.top</code>, <code>.center</code> or
+                    <code>.bottom</code> to align different heights.
                   </td>
                 </tr>
-                <tr>
-                  <td><code>.background(.blue)</code></td>
-                  <td>Add a background. <code>.tint(.accentColor)</code> sets the accent on controls.</td>
-                </tr>
-                <tr>
-                  <td><code>.fill(Color(hex: "#77AA33"))</code></td>
+                <tr data-symbol="ZStack" id="api-ZStack">
+                  <td><code>ZStack { … }</code></td>
                   <td>
-                    Fill a <code>Circle</code>, <code>Rectangle</code> or <code>RoundedRectangle</code> with a
-                    six-digit RGB color.
+                    Draws later children over earlier ones. Give a background shape an explicit size and put
+                    its symbol last. See <a href="#shapes">the badge example</a>.
                   </td>
                 </tr>
-                <tr>
-                  <td><code>.cornerRadius(12)</code> / <code>.opacity(0.5)</code></td>
-                  <td>Round the corners or adjust opacity from 0 to 1.</td>
+                <tr data-symbol="Spacer" id="api-Spacer">
+                  <td><code>Spacer()</code></td>
+                  <td>
+                    Takes available space along the stack’s main axis. Put it between a title and trailing
+                    action to push them apart.
+                  </td>
+                </tr>
+                <tr data-symbol="Divider" id="api-Divider">
+                  <td><code>Divider()</code></td>
+                  <td>Adds a thin dividing line. Place it between rows of a column.</td>
+                </tr>
+                <tr data-symbol="Group" id="api-Group">
+                  <td><code>Group { … }</code></td>
+                  <td>
+                    Contains related views as a unit. Use an explicit stack for control over direction and
+                    spacing.
+                  </td>
+                </tr>
+                <tr data-symbol="EmptyView" id="api-EmptyView">
+                  <td><code>EmptyView()</code></td>
+                  <td>Emits no visible content. Useful as a placeholder while writing a branch.</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <h2 id="layout-size-and-inset">Size and inset</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol=".padding" id="api-padding">
+                  <td><code>.padding(.horizontal, 16)</code></td>
+                  <td>
+                    Use <code>.padding(16)</code> for all edges or name <code>.top</code>,
+                    <code>.bottom</code>, <code>.leading</code>, <code>.trailing</code>,
+                    <code>.vertical</code> or <code>.horizontal</code>. Pass multiple edges with
+                    <code>.padding([.top, .leading], 12)</code>. The default inset is 16 points.
+                  </td>
+                </tr>
+                <tr data-symbol=".frame" id="api-frame">
+                  <td><code>.frame(width: 96, height: 44)</code></td>
+                  <td>
+                    Set one dimension or both. For a flexible row, use <code>maxWidth: .infinity</code>. For a
+                    full screen, add <code>maxHeight: .infinity</code>. Use
+                    <code>alignment: .leading</code> to keep content at the start. Test minimum and maximum
+                    constraints on hardware.
+                  </td>
+                </tr>
+                <tr data-symbol=".id" id="api-id">
+                  <td><code>.id(book.title)</code></td>
+                  <td>
+                    Gives a view a key. Changing the key can create a new view identity, including new local
+                    state. Keep it stable while editing a row.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            LumaUI resolves modifier values into properties on a view. To create distinct outer and inner
+            layers, place a padded stack inside another stack. For example, put a background on the inner
+            stack and page margins on the outer stack.
+          </p>
           <h2 id="layout-make-a-row-fill-its-stack">Make a row fill its stack</h2>
           <p>
             The Checklist row uses <code>.frame(maxWidth: .infinity, alignment: .leading)</code>. The button
@@ -972,17 +1693,1498 @@ struct ContentView: View {
             <code>.padding(.top, 8)</code>. Try the smallest screen in the device menu and rotate to landscape
             to check whether long labels fit.
           </p>
+          <h2 id="layout-make-a-reading-card">Make a reading card</h2>
+          <p>
+            The stack owns the fill, inset and border. The row owns horizontal spacing, and the spacer keeps
+            the reading time on the right. Remove the shadow temporarily when checking whether the border is
+            visible.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  var body: some View {
+    VStack(alignment: .leading, spacing: 14) {
+      Text("Friday").font(.title).bold()
+      HStack(spacing: 12) {
+        Image(systemName: "book")
+        Text("Read a chapter")
+        Spacer()
+        Text("15 min").foregroundStyle(.secondary)
+      }
+      Divider()
+      Text("Start at page 32").font(.footnote)
+    }
+    .padding(18)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(Color(hex: "#202328"))
+    .cornerRadius(16)
+    .border(.white.opacity(0.12), width: 1)
+    .shadow(color: .black.opacity(0.2), radius: 8, x: 0, y: 4)
+    .screenBackground(Color(hex: "#111316"))
+    .preferredColorScheme(.dark)
+  }
+}</code></pre>
+          </div>
           <nav class="adjacent" aria-label="Related pages">
-            <a href="#collections"><small>Previous</small><span>Lists and loops</span></a
-            ><a href="#controls"><small>Next</small><span>Controls and input</span></a>
+            <a href="#style-lab"><small>Previous</small><span>Button playground</span></a
+            ><a href="#scroll"><small>Next</small><span>Scroll views and grids</span></a>
           </nav>
         </article>
 
-        <article id="controls" data-title="Controls and input" tabindex="-1">
-          <div class="category">LumaUI</div>
-          <h1>Controls and input</h1>
+        <article id="scroll" data-title="Scroll views and grids" tabindex="-1">
+          <div class="category">Style and layout</div>
+          <h1>Scroll views and grids</h1>
           <p class="lead">
-            A display view takes a value. An editable control needs a binding to the property it can update.
+            Use a scroll view when a row or column can grow past the viewport. Use a grid for equal columns
+            and a section or disclosure for grouped content.
+          </p>
+          <h2 id="scroll-scroll-through-categories">Scroll through categories</h2>
+          <p>
+            The fixed-height horizontal strip scrolls independently of the heading. Each button selects a
+            category. Add a few more names and try the row on a narrow screen.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var genres = ["All", "Fiction", "History", "Nature"]
+  @State private var selected = "All"
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 16) {
+      Text("Browse").font(.largeTitle).bold()
+      ScrollView(.horizontal) {
+        HStack(spacing: 8) {
+          ForEach(genres, id: \.self) { genre in
+            Button(genre) { selected = genre }
+              .padding(.horizontal, 18)
+              .frame(height: 40)
+              .background(genre == selected ? .indigo : .gray)
+              .foregroundColor(.white)
+              .cornerRadius(20)
+          }
+        }
+      }
+      .frame(height: 48)
+      Text("Showing \(selected)").foregroundStyle(.secondary)
+    }
+    .padding(20)
+  }
+}</code></pre>
+          </div>
+          <h2 id="scroll-lists-and-sections">Lists and sections</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="ScrollView" id="api-ScrollView">
+                  <td><code>ScrollView { VStack { … } }</code></td>
+                  <td>
+                    Defaults to vertical scrolling. For a horizontal strip, put an <code>HStack</code> in
+                    <code>ScrollView(.horizontal)</code>. Keep the height bounded when one scroll direction is
+                    nested inside another.
+                  </td>
+                </tr>
+                <tr data-symbol="List" id="api-List">
+                  <td><code>List(items, id: \.self) { item in … }</code></td>
+                  <td>
+                    Build a list from an array, or use <code>List { … }</code> for static rows. Use a distinct
+                    stable identifier for every item.
+                  </td>
+                </tr>
+                <tr data-symbol="ForEach" id="api-ForEach">
+                  <td><code>ForEach(items.indices, id: \.self) { i in … }</code></td>
+                  <td>
+                    Repeats content in the surrounding container. Bind through an index to change a value in
+                    the original array. See <a href="#collections">lists and loops</a>.
+                  </td>
+                </tr>
+                <tr data-symbol="Form" id="api-Form">
+                  <td><code>Form { … }</code></td>
+                  <td>
+                    Groups related controls. Add sections to break up long forms and give each control a
+                    descriptive label.
+                  </td>
+                </tr>
+                <tr data-symbol="Section" id="api-Section">
+                  <td><code>Section("Account") { … }</code></td>
+                  <td>Groups rows under a heading. Use inside a list or form.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="scroll-build-a-two-column-shelf">Build a two-column shelf</h2>
+          <p>
+            Change <code>columns: 2</code> to 3 to compare the available room. Tap Shelf details to reveal the
+            metadata.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var expanded = false
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 18) {
+      Text("Shelf").font(.largeTitle).bold()
+      LazyVGrid(columns: 2, spacing: 12) {
+        ForEach(["Travel", "Nature", "Art", "Fiction"], id: \.self) { name in
+          Text(name)
+            .font(.headline)
+            .frame(maxWidth: .infinity, height: 74)
+            .background(.indigo.opacity(0.2))
+            .cornerRadius(12)
+        }
+      }
+      DisclosureGroup("Shelf details", isExpanded: $expanded) {
+        LabeledContent("Sections", value: "4")
+        LabeledContent("Sort by", value: "Title")
+      }
+    }
+    .padding(20)
+  }
+}</code></pre>
+          </div>
+          <h2 id="scroll-columns-and-groups">Columns and groups</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="LazyVGrid" id="api-LazyVGrid">
+                  <td><code>LazyVGrid(columns: 2, spacing: 12) { … }</code></td>
+                  <td>
+                    Flows children into equal-width columns. Set an integer column count from 1 to 32. Keep
+                    lists bounded because the runtime must still build the item views.
+                  </td>
+                </tr>
+                <tr data-symbol="Grid" id="api-Grid">
+                  <td><code>Grid { GridRow { Text("A") Text("B") } }</code></td>
+                  <td>Put each horizontal row in its own GridRow. Use explicit rows for a small table.</td>
+                </tr>
+                <tr data-symbol="GridRow" id="api-GridRow">
+                  <td><code>GridRow { Text("Name") Text("Value") }</code></td>
+                  <td>Writes a row inside Grid. Use a consistent number of children per row.</td>
+                </tr>
+                <tr data-symbol="GroupBox" id="api-GroupBox">
+                  <td><code>GroupBox("Account") { … }</code></td>
+                  <td>Groups content in a titled surface. Place related labels or controls together.</td>
+                </tr>
+                <tr data-symbol="DisclosureGroup" id="api-DisclosureGroup">
+                  <td><code>DisclosureGroup("More", isExpanded: $open) { … }</code></td>
+                  <td>
+                    Binds expanded state to a Boolean. Set it to <code>true</code> to reveal the children.
+                  </td>
+                </tr>
+                <tr data-symbol="LabeledContent" id="api-LabeledContent">
+                  <td><code>LabeledContent("Name", value: "Ada")</code></td>
+                  <td>Shows a label and a text value. Convert numbers to text with interpolation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#layout"><small>Previous</small><span>Stacks and frames</span></a
+            ><a href="#colors"><small>Next</small><span>Colors and gradients</span></a>
+          </nav>
+        </article>
+
+        <article id="colors" data-title="Colors and gradients" tabindex="-1">
+          <div class="category">Style and layout</div>
+          <h1>Colors and gradients</h1>
+          <p class="lead">
+            Choose the screen color on the root view. Give individual controls their own surface, label and
+            tint colors. Use a color scheme to coordinate system text and input controls.
+          </p>
+          <h2 id="colors-switch-between-light-and-dark">Switch between light and dark</h2>
+          <p>
+            Turn the switch off. The canvas and preferred scheme change together, while the title keeps its
+            white color over the gradient. Check the system text and the area above the content.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var night = true
+
+  var body: some View {
+    VStack(spacing: 24) {
+      Text("Evening walk")
+        .font(.title)
+        .bold()
+        .foregroundColor(.white)
+        .frame(maxWidth: .infinity, height: 148)
+        .background(LinearGradient(
+          colors: [.indigo, Color(hex: "#142647")],
+          startPoint: .topLeading,
+          endPoint: .bottomTrailing
+        ))
+        .cornerRadius(20)
+      Toggle("Dark canvas", isOn: $night).tint(.indigo)
+    }
+    .padding(22)
+    .screenBackground(night ? .black : .white)
+    .preferredColorScheme(night ? .dark : .light)
+  }
+}</code></pre>
+          </div>
+          <h2 id="colors-construct-a-color">Construct a color</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="Color" id="api-Color">
+                  <td><code>Color(hex: "#142647")</code></td>
+                  <td>
+                    Use six hex digits for red, green and blue. Three-digit shorthand such as
+                    <code>#ABC</code> expands to <code>#AABBCC</code>. With eight digits the last pair is
+                    alpha, so <code>#14264780</code> is about half opaque. For normalized components use
+                    <code>Color(red: 0.1, green: 0.2, blue: 0.3, opacity: 1)</code>.
+                  </td>
+                </tr>
+                <tr data-symbol="LinearGradient" id="api-LinearGradient">
+                  <td>
+                    <code>LinearGradient(colors: [.blue, .indigo], startPoint: .top, endPoint: .bottom)</code>
+                  </td>
+                  <td>
+                    Provide two or more colors. Start and end points can be <code>.top</code>,
+                    <code>.bottom</code>, <code>.leading</code>, <code>.trailing</code>, <code>.center</code>,
+                    <code>.topLeading</code>, <code>.topTrailing</code>, <code>.bottomLeading</code> or
+                    <code>.bottomTrailing</code>. Use a gradient in a background, screen background or shape
+                    fill.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Use <code>.primary</code> for the main text and <code>.secondary</code> for quieter labels. A
+            specific shade such as <code>.blue</code> stays blue across schemes. For translucent paint, use
+            <code>.blue.opacity(0.5)</code>. This changes just that color.
+          </p>
+          <p>
+            Named colors include <code>.black</code>, <code>.white</code>, <code>.clear</code>,
+            <code>.gray</code> (also <code>.grey</code>), <code>.brown</code>, <code>.red</code>,
+            <code>.orange</code>, <code>.yellow</code>, <code>.green</code>, <code>.mint</code>,
+            <code>.teal</code>, <code>.cyan</code>, <code>.blue</code>, <code>.indigo</code>,
+            <code>.purple</code>, <code>.pink</code> and <code>.accentColor</code>.
+          </p>
+          <h2 id="colors-pick-a-color-in-the-editor">Pick a color in the editor</h2>
+          <ol>
+            <li>
+              Open <code>ContentView.luma</code> in the Checklist starter. Find
+              <code>Color(hex: "#B7F566")</code> on the Add button.
+            </li>
+            <li>
+              Hover over the small color swatch beside the hex value. Choose a shade and adjust the opacity
+              strip. Vanta updates the hex value in the source.
+            </li>
+            <li>
+              Press Escape to close the picker. Compare the button with the dark screen, then try the same
+              fill in the <a href="#style-lab">button playground</a> to compare solid color contrast.
+            </li>
+          </ol>
+          <h2 id="colors-paint-a-screen">Paint a screen</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol=".screenBackground" id="api-screenBackground">
+                  <td><code>.screenBackground(.black)</code></td>
+                  <td>
+                    Paints the whole canvas through the safe areas. Apply it to the outermost view. Children
+                    keep their own insets.
+                  </td>
+                </tr>
+                <tr data-symbol=".preferredColorScheme" id="api-preferredColorScheme">
+                  <td><code>.preferredColorScheme(.light)</code></td>
+                  <td>
+                    Selects <code>.light</code> or <code>.dark</code> for the app’s system appearance. A
+                    hard-coded text or background color still needs enough contrast.
+                  </td>
+                </tr>
+                <tr data-symbol=".background" id="api-background">
+                  <td><code>.background(.blue)</code></td>
+                  <td>
+                    Paints the current view’s bounds. Apply to a stack for a card or to a button for its fill.
+                  </td>
+                </tr>
+                <tr data-symbol=".fill" id="api-fill">
+                  <td><code>.fill(.mint)</code></td>
+                  <td>
+                    Applies a solid color or gradient to a shape. Give the shape a frame to set its
+                    dimensions.
+                  </td>
+                </tr>
+                <tr data-symbol=".foregroundColor" id="api-foregroundColor">
+                  <td><code>.foregroundColor(.white)</code></td>
+                  <td>
+                    Sets the foreground for a text label, symbol or button. Apply directly to the affected
+                    view.
+                  </td>
+                </tr>
+                <tr data-symbol=".foregroundStyle" id="api-foregroundStyle">
+                  <td><code>.foregroundStyle(.secondary)</code></td>
+                  <td>Accepts a foreground color. Use a secondary shade on descriptive text.</td>
+                </tr>
+                <tr data-symbol=".tint" id="api-tint">
+                  <td><code>.tint(.indigo)</code></td>
+                  <td>
+                    Sets an accent on controls such as a toggle or prominent button. Explicit foreground and
+                    background colors let you customize the button further.
+                  </td>
+                </tr>
+                <tr data-symbol=".accentColor" id="api-accentColor">
+                  <td><code>.accentColor(.teal)</code></td>
+                  <td>An alternative spelling for the control tint.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="colors-check-readability">Check readability</h2>
+          <p>
+            Use <a href="#style-lab">the playground</a> to compare a solid text and background pair. With a
+            gradient, check the lightest and darkest points beneath the text. Include a label or a symbol when
+            color signals a change, such as a saved state or an error.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#scroll"><small>Previous</small><span>Scroll views and grids</span></a
+            ><a href="#text"><small>Next</small><span>Text and fonts</span></a>
+          </nav>
+        </article>
+
+        <article id="text" data-title="Text and fonts" tabindex="-1">
+          <div class="category">Style and layout</div>
+          <h1>Text and fonts</h1>
+          <p class="lead">
+            Style the words people read, keep a changing total aligned and decide what should happen when text
+            no longer fits on one line.
+          </p>
+          <h2 id="text-format-a-reading-total">Format a reading total</h2>
+          <p>
+            Tap the button until the total changes width. Try replacing the last paragraph with a longer
+            sentence, then reduce the phone size.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var pages = 12
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      Text("Pages read")
+        .font(.caption)
+        .textCase(.uppercase)
+        .tracking(1.2)
+        .foregroundStyle(.secondary)
+      Text("\(pages)")
+        .font(.system(size: 52, weight: .bold, design: .rounded))
+        .monospacedDigit()
+      Text("A few pages every day make a book feel short.")
+        .font(.body)
+        .lineSpacing(4)
+        .lineLimit(3)
+        .multilineTextAlignment(.leading)
+      Button("One more page") { pages += 1 }
+        .buttonStyle(.bordered)
+    }
+    .padding(24)
+  }
+}</code></pre>
+          </div>
+          <h2 id="text-text-and-symbols">Text and symbols</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="Text" id="api-Text">
+                  <td><code>Text("Pages: \(pages)")</code></td>
+                  <td>
+                    Displays a string. Insert a value with <code>\(…)</code>. Use <code>\n</code> for a line
+                    break or split unrelated labels into separate views.
+                  </td>
+                </tr>
+                <tr data-symbol="Label" id="api-Label">
+                  <td><code>Label("Read", systemImage: "book")</code></td>
+                  <td>
+                    Pairs a title with a system symbol. Use it in the <code>label:</code> block of a button or
+                    in a tab item.
+                  </td>
+                </tr>
+                <tr data-symbol=".font" id="api-font">
+                  <td><code>.font(.title2)</code></td>
+                  <td>
+                    Choose a named size below or use
+                    <code>.font(.system(size: 18, weight: .bold, design: .rounded))</code>. Size is in points.
+                    Other font designs include <code>.serif</code> and <code>.monospaced</code>. Omit design
+                    for the default system face.
+                  </td>
+                </tr>
+                <tr data-symbol=".fontWeight" id="api-fontWeight">
+                  <td><code>.fontWeight(.medium)</code></td>
+                  <td>
+                    Sets the weight separately. From light to dark, choose <code>.ultraLight</code>,
+                    <code>.thin</code>, <code>.light</code>, <code>.regular</code>, <code>.medium</code>,
+                    <code>.semibold</code>, <code>.bold</code>, <code>.heavy</code> or <code>.black</code>.
+                  </td>
+                </tr>
+                <tr data-symbol=".bold" id="api-bold">
+                  <td><code>.bold()</code></td>
+                  <td>
+                    Emphasizes the label with bold type. Choose a single weight modifier to avoid conflicting
+                    requests.
+                  </td>
+                </tr>
+                <tr data-symbol=".italic" id="api-italic">
+                  <td><code>.italic()</code></td>
+                  <td>
+                    Adds an italic treatment. Check the face on a device if combining it with a non-default
+                    design.
+                  </td>
+                </tr>
+                <tr data-symbol=".monospacedDigit" id="api-monospacedDigit">
+                  <td><code>.monospacedDigit()</code></td>
+                  <td>
+                    Requests equal-width numbers so a changing value moves less. Use a monospaced font design
+                    if every character needs the same width.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="text-text-styles">Text styles</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Use</th>
+                  <th>Style and preview size</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Headings</td>
+                  <td>
+                    <code>.largeTitle</code> 34, <code>.title</code> 28, <code>.title2</code> 22,
+                    <code>.title3</code> 20
+                  </td>
+                </tr>
+                <tr>
+                  <td>Body</td>
+                  <td>
+                    <code>.headline</code> 17 with emphasis, <code>.body</code> 17, <code>.callout</code> 16,
+                    <code>.subheadline</code> 15
+                  </td>
+                </tr>
+                <tr>
+                  <td>Supporting text</td>
+                  <td><code>.footnote</code> 13, <code>.caption</code> 12, <code>.caption2</code> 11</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            These are nominal preview sizes. Glyph shapes, line breaks and font metrics can vary between
+            Windows and UIKit.
+          </p>
+          <h2 id="text-line-length-and-emphasis">Line length and emphasis</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol=".lineLimit" id="api-lineLimit">
+                  <td><code>.lineLimit(2)</code></td>
+                  <td>
+                    Restricts the number of displayed lines. Keep essential content visible elsewhere if
+                    truncation is possible.
+                  </td>
+                </tr>
+                <tr data-symbol=".multilineTextAlignment" id="api-multilineTextAlignment">
+                  <td><code>.multilineTextAlignment(.leading)</code></td>
+                  <td>
+                    Aligns lines inside the text area. Choose <code>.leading</code>, <code>.center</code> or
+                    <code>.trailing</code>. A stack’s alignment controls where the view itself sits.
+                  </td>
+                </tr>
+                <tr data-symbol=".lineSpacing" id="api-lineSpacing">
+                  <td><code>.lineSpacing(4)</code></td>
+                  <td>
+                    Adds spacing between lines of a paragraph. For space between separate views, use stack
+                    spacing.
+                  </td>
+                </tr>
+                <tr data-symbol=".tracking" id="api-tracking">
+                  <td><code>.tracking(1)</code></td>
+                  <td>Adds space between letters. A small amount can help short uppercase headings.</td>
+                </tr>
+                <tr data-symbol=".textCase" id="api-textCase">
+                  <td><code>.textCase(.uppercase)</code></td>
+                  <td>
+                    Displays a transformed string. Also accepts <code>.lowercase</code>. The stored text
+                    remains unchanged.
+                  </td>
+                </tr>
+                <tr data-symbol=".underline" id="api-underline">
+                  <td><code>.underline()</code></td>
+                  <td>Draws a line below the label. A line alone does not create a tappable link.</td>
+                </tr>
+                <tr data-symbol=".strikethrough" id="api-strikethrough">
+                  <td><code>.strikethrough()</code></td>
+                  <td>Draws a line through the text. Apply it in the completed branch of a task row.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#colors"><small>Previous</small><span>Colors and gradients</span></a
+            ><a href="#shapes"><small>Next</small><span>Shapes and images</span></a>
+          </nav>
+        </article>
+
+        <article id="shapes" data-title="Shapes and images" tabindex="-1">
+          <div class="category">Style and layout</div>
+          <h1>Shapes and images</h1>
+          <p class="lead">
+            Start with a built-in shape or system symbol. For custom artwork, add a local image to the project
+            or load an image from an HTTPS URL.
+          </p>
+          <h2 id="shapes-build-a-progress-badge">Build a progress badge</h2>
+          <p>
+            Layer a star over a circle and draw seven small capsules below it. Change the comparison to
+            <code>day &lt; 6</code> to fill two more days.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  var body: some View {
+    VStack(spacing: 18) {
+      ZStack {
+        Circle().fill(.indigo).frame(width: 88, height: 88)
+        Image(systemName: "star.fill")
+          .font(.title)
+          .foregroundColor(.white)
+      }
+      Text("Weekly goal").font(.title2).bold()
+      HStack(spacing: 6) {
+        ForEach(0..&lt;7, id: \.self) { day in
+          Capsule()
+            .fill(day &lt; 4 ? .indigo : .gray.opacity(0.25))
+            .frame(width: 20, height: 8)
+        }
+      }
+      Text("4 out of 7 days").foregroundStyle(.secondary)
+    }
+    .padding(24)
+  }
+}</code></pre>
+          </div>
+          <h2 id="shapes-draw-a-shape">Draw a shape</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="Rectangle" id="api-Rectangle">
+                  <td><code>Rectangle()</code></td>
+                  <td>Draw a flat rectangle. Add <code>.fill(.orange)</code> and a frame to make a bar.</td>
+                </tr>
+                <tr data-symbol="RoundedRectangle" id="api-RoundedRectangle">
+                  <td><code>RoundedRectangle(cornerRadius: 12)</code></td>
+                  <td>
+                    Specify a radius in points. Use this as the back layer of a ZStack or as a tile by itself.
+                  </td>
+                </tr>
+                <tr data-symbol="Circle" id="api-Circle">
+                  <td><code>Circle()</code></td>
+                  <td>Use equal width and height to keep the outline round.</td>
+                </tr>
+                <tr data-symbol="Ellipse" id="api-Ellipse">
+                  <td><code>Ellipse()</code></td>
+                  <td>
+                    Use a wider or taller frame for an oval, such as
+                    <code>.frame(width: 72, height: 36)</code>.
+                  </td>
+                </tr>
+                <tr data-symbol="Capsule" id="api-Capsule">
+                  <td><code>Capsule()</code></td>
+                  <td>
+                    Rounds both ends. Set a short height to create a segment, or use a tall narrow frame for a
+                    vertical pill.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="shapes-outlines-and-masks">Outlines and masks</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol=".stroke" id="api-stroke">
+                  <td><code>.stroke(.blue, lineWidth: 2)</code></td>
+                  <td>
+                    Draws a solid outline on a shape or <a href="#paths">Path</a>. Use
+                    <code>.fill(.clear)</code> with it to leave the interior transparent.
+                  </td>
+                </tr>
+                <tr data-symbol=".clipShape" id="api-clipShape">
+                  <td><code>.clipShape(Capsule())</code></td>
+                  <td>
+                    Clips content to the named shape. Also accepts <code>Circle()</code> with a square frame
+                    or <code>RoundedRectangle(cornerRadius: 12)</code>. See
+                    <a href="#effects-place-a-badge">the badge overlay</a>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="shapes-use-a-symbol-or-an-asset">Use a symbol or an asset</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="Image" id="api-Image">
+                  <td><code>Image(systemName: "star.fill")</code></td>
+                  <td>
+                    For a local file use <code>Image("assets/cover.png")</code> with a project-relative path,
+                    forward slashes and matching capitalization. Check the symbol name and file format on a
+                    device. The desktop preview approximates system symbols.
+                  </td>
+                </tr>
+                <tr data-symbol="AsyncImage" id="api-AsyncImage">
+                  <td><code>AsyncImage(url: "https://example.com/cover.png")</code></td>
+                  <td>
+                    Replace this placeholder with the HTTPS URL of an image you control. Reserve its space
+                    with a frame and check your layout offline. Prefer a packaged image when it must be
+                    available at first launch.
+                  </td>
+                </tr>
+                <tr data-symbol=".resizable" id="api-resizable">
+                  <td><code>.resizable()</code></td>
+                  <td>Allows an image to resize. Use a frame with fit or fill to choose the visible area.</td>
+                </tr>
+                <tr data-symbol=".scaledToFit" id="api-scaledToFit">
+                  <td><code>.scaledToFit()</code></td>
+                  <td>
+                    Preserves the aspect ratio while showing the full image. Leave space around it when the
+                    aspect ratios differ.
+                  </td>
+                </tr>
+                <tr data-symbol=".scaledToFill" id="api-scaledToFill">
+                  <td><code>.scaledToFill()</code></td>
+                  <td>
+                    Fills the area while preserving the aspect ratio. Some of the image can extend beyond the
+                    frame.
+                  </td>
+                </tr>
+                <tr data-symbol=".clipped" id="api-clipped">
+                  <td><code>.clipped()</code></td>
+                  <td>Clips drawing to the current bounds. Pair with fill mode on a cover image.</td>
+                </tr>
+                <tr data-symbol=".accessibilityLabel" id="api-accessibilityLabel">
+                  <td><code>.accessibilityLabel("Read later")</code></td>
+                  <td>
+                    Provides an accessible name. Use an action name for a symbol-only control and a short
+                    description for a meaningful image. Test with VoiceOver.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="shapes-size-a-cover">Size a cover</h2>
+          <p>
+            Copy a PNG into <code>assets/cover.png</code> and open it from the project tree to verify the
+            file. In a stack, add
+            <code
+              >Image("assets/cover.png").resizable().scaledToFill().frame(width: 120, height:
+              160).clipped()</code
+            >. Compare this with <code>.scaledToFit()</code> on a very wide or very tall image. Keep a text
+            title outside the image so it stays visible if loading fails.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#text"><small>Previous</small><span>Text and fonts</span></a
+            ><a href="#paths"><small>Next</small><span>Paths and charts</span></a>
+          </nav>
+        </article>
+
+        <article id="paths" data-title="Paths and charts" tabindex="-1">
+          <div class="category">Style and layout</div>
+          <h1>Paths and charts</h1>
+          <p class="lead">
+            Describe a drawing as a series of points and curves, then give it a frame, fill and stroke. A path
+            can read the same state as your labels and buttons.
+          </p>
+          <h2 id="paths-plot-six-days-of-reading">Plot six days of reading</h2>
+          <p>
+            This chart has a 240 × 120 point frame. Its origin is the top-left corner. X increases to the
+            right and Y increases down the screen. Subtract each page count from 108 so a higher total moves
+            the line up.
+          </p>
+          <figure class="chart-figure">
+            <svg
+              viewBox="0 0 316 162"
+              role="img"
+              aria-label="A six-point reading chart rising from 24 pages to 94 pages"
+              width="440"
+              height="226"
+            >
+              <g stroke="#343940" fill="none">
+                <path d="M44 18h240M44 68h240M44 118h240" stroke-dasharray="4 4" />
+                <path d="M44 10v120h240" />
+              </g>
+              <g fill="#b7bfc8" text-anchor="end" font-size="10" font-family="Mono,monospace">
+                <text x="35" y="21">100</text>
+                <text x="35" y="71">50</text>
+                <text x="35" y="121">0</text>
+                <text x="75" y="147">Day 1</text>
+                <text x="283" y="147">Day 6</text>
+              </g>
+              <g transform="translate(44,10)" stroke="#4d9eff">
+                <path
+                  d="M10 84L54 60L98 72L142 26L186 48L230 14"
+                  fill="none"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <g stroke-width="2" fill="#13171c">
+                  <circle cx="10" cy="84" r="3.3" />
+                  <circle cx="54" cy="60" r="3.3" />
+                  <circle cx="98" cy="72" r="3.3" />
+                  <circle cx="142" cy="26" r="3.3" />
+                  <circle cx="186" cy="48" r="3.3" />
+                  <circle cx="230" cy="14" r="3.3" />
+                </g>
+              </g>
+            </svg>
+            <figcaption>
+              The six values before editing. The axes and point markers are shown here to explain the
+              coordinates. The code draws the blue line.
+            </figcaption>
+          </figure>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var pages = [24, 48, 36, 82, 60, 94]
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 12) {
+      Text("Pages this week").font(.title2).bold()
+      Path { pen in
+        for i in pages.indices {
+          let x = 10 + i * 44
+          let y = 108 - pages[i]
+          if i == 0 {
+            pen.move(to: CGPoint(x: x, y: y))
+          } else {
+            pen.addLine(to: CGPoint(x: x, y: y))
+          }
+        }
+      }
+      .fill(.clear)
+      .stroke(.blue, lineWidth: 3)
+      .frame(width: 240, height: 120)
+      .accessibilityLabel("Reading trend over six days")
+
+      Text("Total: \(pages.sum()) pages")
+      Button("Read one more") {
+        pages[5] = min(100, pages[5] + 1)
+      }
+      .disabled(pages[5] &gt;= 100)
+    }
+    .padding(20)
+  }
+}</code></pre>
+          </div>
+          <p>
+            Press Read one more and watch the last point move upward. The index runs from 0 to 5. Each
+            horizontal step is 44 points, so the first point is at x = 10 and the last is at x = 230. When
+            adding more days, update the spacing and the index in the button.
+          </p>
+          <h2 id="paths-points-and-segments">Points and segments</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="Path" id="api-Path">
+                  <td><code>Path { pen in … }</code></td>
+                  <td>
+                    Name the drawing context after the opening brace. Use local constants, a
+                    <code>for</code> loop or an <code>if</code> branch to compute drawing commands from data.
+                    Keep state changes in events. A single path can contain up to 5,000 commands.
+                  </td>
+                </tr>
+                <tr data-symbol="CGPoint" id="api-CGPoint">
+                  <td><code>CGPoint(x: 12, y: 32)</code></td>
+                  <td>
+                    Defines a point in the path’s local coordinates. Keep every point inside the frame with
+                    room for half the line width.
+                  </td>
+                </tr>
+                <tr data-symbol=".move" id="api-move">
+                  <td><code>pen.move(to: CGPoint(x: 10, y: 12))</code></td>
+                  <td>
+                    Sets the starting point of a subpath without drawing. Use another move to skip a gap.
+                  </td>
+                </tr>
+                <tr data-symbol=".addLine" id="api-addLine">
+                  <td><code>pen.addLine(to: CGPoint(x: 24, y: 30))</code></td>
+                  <td>Draws a straight segment from the current point to the given end point.</td>
+                </tr>
+                <tr data-symbol=".addQuadCurve" id="api-addQuadCurve">
+                  <td><code>pen.addQuadCurve(to: end, control: bend)</code></td>
+                  <td>Draws a quadratic curve. The single control point pulls the curve toward it.</td>
+                </tr>
+                <tr data-symbol=".addCurve" id="api-addCurve">
+                  <td><code>pen.addCurve(to: end, control1: first, control2: second)</code></td>
+                  <td>
+                    Draws a cubic curve. The first control point determines the outgoing direction, the second
+                    the approach to the end point.
+                  </td>
+                </tr>
+                <tr data-symbol=".closeSubpath" id="api-closeSubpath">
+                  <td><code>pen.closeSubpath()</code></td>
+                  <td>
+                    Connects the current end point back to the start. Use this for a closed fill. Leave a line
+                    graph open.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="paths-fill-a-curved-outline">Fill a curved outline</h2>
+          <p>
+            The quadratic segment forms one edge of a leaf. The cubic segment returns to the start, and
+            <code>closeSubpath()</code> completes the shape. Paths accept solid fill and stroke colors. For a
+            transparent interior use <code>.fill(.clear)</code>.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  var body: some View {
+    Path { pen in
+      pen.move(to: CGPoint(x: 12, y: 92))
+      pen.addQuadCurve(
+        to: CGPoint(x: 108, y: 12),
+        control: CGPoint(x: 8, y: 16)
+      )
+      pen.addCurve(
+        to: CGPoint(x: 12, y: 92),
+        control1: CGPoint(x: 104, y: 64),
+        control2: CGPoint(x: 76, y: 104)
+      )
+      pen.closeSubpath()
+    }
+    .fill(.mint)
+    .stroke(.teal, lineWidth: 2)
+    .frame(width: 120, height: 110)
+  }
+}</code></pre>
+          </div>
+          <h2 id="paths-try-a-complete-chart">Try a complete chart</h2>
+          <p>
+            Open the <a href="#tide">Tide sample</a> to see how a curve, shaded area and marker fit together.
+            <a href="../Tide.zip" download>Download Tide.zip</a> and extract it before opening the project. It
+            contains fixed example data.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#shapes"><small>Previous</small><span>Shapes and images</span></a
+            ><a href="#effects"><small>Next</small><span>Borders and motion</span></a>
+          </nav>
+        </article>
+
+        <article id="effects" data-title="Borders and motion" tabindex="-1">
+          <div class="category">Style and layout</div>
+          <h1>Borders, shadows and motion</h1>
+          <p class="lead">
+            Give a view an edge, place an annotation over it, or animate a change between two states. Keep a
+            control’s frame large enough to touch before applying visual effects.
+          </p>
+          <h2 id="effects-edges-and-depth">Edges and depth</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol=".cornerRadius" id="api-cornerRadius">
+                  <td><code>.cornerRadius(14)</code></td>
+                  <td>
+                    Rounds the corners of the view in points. Half the height gives a wide button a pill
+                    outline.
+                  </td>
+                </tr>
+                <tr data-symbol=".border" id="api-border">
+                  <td><code>.border(.white.opacity(0.2), width: 1)</code></td>
+                  <td>
+                    Draws an outline in the supplied color. Use a low-opacity outline to distinguish similar
+                    surfaces.
+                  </td>
+                </tr>
+                <tr data-symbol=".shadow" id="api-shadow">
+                  <td><code>.shadow(color: .black.opacity(0.2), radius: 8, x: 0, y: 4)</code></td>
+                  <td>
+                    Sets the shadow color, softness and displacement in points. Positive x moves right,
+                    positive y moves down. Leave room for the shadow outside the view.
+                  </td>
+                </tr>
+                <tr data-symbol=".opacity" id="api-opacity">
+                  <td><code>.opacity(0.5)</code></td>
+                  <td>
+                    Sets the opacity of the complete view including its contents. Use 0 for transparent and 1
+                    for opaque.
+                  </td>
+                </tr>
+                <tr data-symbol=".hidden" id="api-hidden">
+                  <td><code>.hidden()</code></td>
+                  <td>
+                    Hides the view and disables interaction. To remove a row and its action from the tree,
+                    conditionally include it with <code>if</code>.
+                  </td>
+                </tr>
+                <tr data-symbol=".overlay" id="api-overlay">
+                  <td><code>.overlay(alignment: .bottomTrailing) { Text("New") }</code></td>
+                  <td>
+                    Places another view over a base view. Put the modifier on the item you want to annotate.
+                    Give the label its own padding and background.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="effects-place-a-badge">Place a badge</h2>
+          <p>
+            Use a clipped label as an overlay. Change <code>.bottomTrailing</code> to
+            <code>.topLeading</code> to move the badge to the opposite corner.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  var body: some View {
+    RoundedRectangle(cornerRadius: 22)
+      .fill(.indigo)
+      .frame(width: 228, height: 132)
+      .overlay(alignment: .bottomTrailing) {
+        Text("New")
+          .font(.headline)
+          .padding(10)
+          .background(.white)
+          .foregroundColor(.black)
+          .clipShape(Capsule())
+      }
+  }
+}</code></pre>
+          </div>
+          <h2 id="effects-animate-a-tile">Animate a tile</h2>
+          <p>
+            Tap Tilt to change a single Boolean. The rotation, scale and offset each read the same value. Tap
+            Reset to restore the starting position.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var tilted = false
+
+  var body: some View {
+    VStack(spacing: 36) {
+      RoundedRectangle(cornerRadius: 20)
+        .fill(.indigo)
+        .frame(width: 154, height: 96)
+        .rotationEffect(.degrees(tilted ? 8 : 0))
+        .scaleEffect(tilted ? 1.1 : 1)
+        .offset(x: 0, y: tilted ? -6 : 0)
+        .animation(.easeInOut(duration: 0.3), value: tilted)
+
+      Button(tilted ? "Reset" : "Tilt") { tilted.toggle() }
+        .buttonStyle(.bordered)
+    }
+    .padding(28)
+  }
+}</code></pre>
+          </div>
+          <h2 id="effects-transform-a-view">Transform a view</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol=".offset" id="api-offset">
+                  <td><code>.offset(x: 4, y: -8)</code></td>
+                  <td>
+                    Moves the rendered view right by four points and up by eight. Use stack spacing to move
+                    neighboring views too.
+                  </td>
+                </tr>
+                <tr data-symbol=".rotationEffect" id="api-rotationEffect">
+                  <td><code>.rotationEffect(.degrees(8))</code></td>
+                  <td>
+                    Rotates by an angle in degrees. Use a negative angle to turn in the other direction.
+                  </td>
+                </tr>
+                <tr data-symbol=".scaleEffect" id="api-scaleEffect">
+                  <td><code>.scaleEffect(1.1)</code></td>
+                  <td>
+                    Uniform scale, where 1 keeps the original size. Make space around a view that grows.
+                  </td>
+                </tr>
+                <tr data-symbol=".animation" id="api-animation">
+                  <td><code>.animation(.easeInOut(duration: 0.3), value: tilted)</code></td>
+                  <td>
+                    Requests an eased transition when the watched value changes. Duration is in seconds,
+                    capped at 5. In this version a transition can affect other updates in the same render.
+                    Check timing and supported properties on a device.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#paths"><small>Previous</small><span>Paths and charts</span></a
+            ><a href="#buttons"><small>Next</small><span>Buttons and links</span></a>
+          </nav>
+        </article>
+
+        <article id="buttons" data-title="Buttons and links" tabindex="-1">
+          <div class="category">Controls and events</div>
+          <h1>Buttons and links</h1>
+          <p class="lead">
+            Use a button for an action, a link for a destination and a share control for text that people can
+            send elsewhere.
+          </p>
+          <h2 id="buttons-make-a-save-button">Make a save button</h2>
+          <p>
+            Tap Save to change the title, fill and enabled state of the second button. Tap again to undo. The
+            first button has a custom label. The second uses a standard title.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var saved = false
+
+  var body: some View {
+    VStack(spacing: 18) {
+      Button {
+        saved.toggle()
+        haptic(.light)
+      } label: {
+        Label(saved ? "Saved" : "Save", systemImage: "bookmark")
+      }
+      .frame(maxWidth: .infinity, height: 52)
+      .background(saved ? .green : .blue)
+      .foregroundColor(.white)
+      .cornerRadius(14)
+
+      Button("Copy title") { copy("The long walk") }
+        .buttonStyle(.bordered)
+        .disabled(!saved)
+    }
+    .padding(20)
+  }
+}</code></pre>
+          </div>
+          <h2 id="buttons-choose-a-control">Choose a control</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="Button" id="api-Button">
+                  <td><code>Button("Save") { save() }</code></td>
+                  <td>
+                    The trailing block runs when pressed. To reuse a function, write
+                    <code>Button("Save", action: save)</code> with the function name and no parentheses. To
+                    supply content, use
+                    <code>Button { save() } label: { Label("Save", systemImage: "bookmark") }</code>. Keep the
+                    state and effect in the action.
+                  </td>
+                </tr>
+                <tr data-symbol=".buttonStyle" id="api-buttonStyle">
+                  <td><code>.buttonStyle(.borderedProminent)</code></td>
+                  <td>
+                    Choose <code>.plain</code> for a content-only label, <code>.bordered</code> for a
+                    secondary action or <code>.borderedProminent</code> for emphasis. Set explicit padding,
+                    frame, foreground, background and corner radius when you need a custom look.
+                  </td>
+                </tr>
+                <tr data-symbol=".disabled" id="api-disabled">
+                  <td><code>.disabled(draft.trimmed().isEmpty)</code></td>
+                  <td>
+                    Disable when the condition is true. For a network action include the loading flag to
+                    prevent duplicate submissions.
+                  </td>
+                </tr>
+                <tr data-symbol="Link" id="api-Link">
+                  <td>
+                    <code>Link("Read the docs", destination: "https://vanta.justloofy.dev/docs/")</code>
+                  </td>
+                  <td>
+                    Provides a labeled URL. Use an HTTPS destination. To open a link after another statement,
+                    call <code>openURL</code> in an action.
+                  </td>
+                </tr>
+                <tr data-symbol="ShareLink" id="api-ShareLink">
+                  <td><code>ShareLink(item: "A short note", label: "Share")</code></td>
+                  <td>
+                    Invokes the system share action for a text item. For an action that also updates state,
+                    call <code>share</code> from a button.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="buttons-give-the-label-room">Give the label room</h2>
+          <p>
+            Choose <code>.padding(.horizontal, 18)</code> for a compact action with a flexible title. Use
+            <code>.frame(maxWidth: .infinity, height: 52)</code> to span a column. Keep the label readable at
+            small sizes. Try different combinations in the <a href="#style-lab">button playground</a>.
+          </p>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#effects"><small>Previous</small><span>Borders and motion</span></a
+            ><a href="#inputs"><small>Next</small><span>Text fields</span></a>
+          </nav>
+        </article>
+
+        <article id="inputs" data-title="Text fields" tabindex="-1">
+          <div class="category">Controls and events</div>
+          <h1>Text fields and the keyboard</h1>
+          <p class="lead">
+            A text field needs writable string state. Pass the binding with a dollar sign so the field updates
+            that state as you type.
+          </p>
+          <h2 id="inputs-handle-return-and-a-button">Handle Return and a button</h2>
+          <p>
+            Enter a title. Press Return or use the button. Both call the same function, which trims whitespace
+            and ignores blank titles. The notes area accepts multiple lines. The values are temporary.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var title = ""
+  @State private var notes = ""
+  @State private var saved = ""
+
+  func save() {
+    if !title.trimmed().isEmpty {
+      saved = title.trimmed()
+    }
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 14) {
+      Text("New note").font(.title).bold()
+      TextField("Title", text: $title)
+        .textInputAutocapitalization(.sentences)
+        .submitLabel(.done)
+        .onSubmit { save() }
+
+      TextEditor(text: $notes)
+        .frame(height: 132)
+        .accessibilityLabel("Note contents")
+
+      Button("Use title") { save() }
+        .disabled(title.trimmed().isEmpty)
+        .buttonStyle(.borderedProminent)
+
+      if !saved.isEmpty {
+        Text("Title: \(saved)")
+      }
+    }
+    .padding(20)
+  }
+}</code></pre>
+          </div>
+          <h2 id="inputs-choose-an-input">Choose an input</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="TextField" id="api-TextField">
+                  <td><code>TextField("Title", text: $title)</code></td>
+                  <td>
+                    A single-line text input. The first string supplies the prompt. Initialize with
+                    <code>@State private var title = ""</code>.
+                  </td>
+                </tr>
+                <tr data-symbol="SecureField" id="api-SecureField">
+                  <td><code>SecureField("Code", text: $code)</code></td>
+                  <td>
+                    Masks the text on screen. The bound value is still a string. Keep it out of logs, app
+                    preferences and sample data.
+                  </td>
+                </tr>
+                <tr data-symbol="TextEditor" id="api-TextEditor">
+                  <td><code>TextEditor(text: $notes)</code></td>
+                  <td>
+                    A multiline editor. Give it a height and an accessible label. Return inserts a line break
+                    unless you attach <code>.onSubmit</code>.
+                  </td>
+                </tr>
+                <tr data-symbol=".textFieldStyle" id="api-textFieldStyle">
+                  <td><code>.textFieldStyle(.roundedBorder)</code></td>
+                  <td>
+                    Choose <code>.roundedBorder</code> for a standard field or <code>.plain</code> for a
+                    custom surface. Try a background, inset and border around the plain field.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="inputs-tune-keyboard-behavior">Tune keyboard behavior</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol=".keyboardType" id="api-keyboardType">
+                  <td><code>.keyboardType(.emailAddress)</code></td>
+                  <td>
+                    Options include <code>.default</code>, <code>.emailAddress</code>,
+                    <code>.numberPad</code>, <code>.decimalPad</code>, <code>.phonePad</code> and
+                    <code>.URL</code>. The binding stays a string. Validate it even when using a numeric
+                    keyboard.
+                  </td>
+                </tr>
+                <tr data-symbol=".textInputAutocapitalization" id="api-textInputAutocapitalization">
+                  <td><code>.textInputAutocapitalization(.never)</code></td>
+                  <td>
+                    Use <code>.never</code> for addresses and identifiers. Use <code>.sentences</code>,
+                    <code>.words</code> or <code>.characters</code> to suggest capitalization.
+                  </td>
+                </tr>
+                <tr data-symbol=".autocorrectionDisabled" id="api-autocorrectionDisabled">
+                  <td><code>.autocorrectionDisabled()</code></td>
+                  <td>Requests no spelling correction. Useful for IDs and exact codes.</td>
+                </tr>
+                <tr data-symbol=".submitLabel" id="api-submitLabel">
+                  <td><code>.submitLabel(.send)</code></td>
+                  <td>
+                    Requests a Return-key label. Other choices include <code>.done</code>, <code>.go</code>,
+                    <code>.next</code>, <code>.search</code> and <code>.return</code>.
+                  </td>
+                </tr>
+                <tr data-symbol=".onSubmit" id="api-onSubmit">
+                  <td><code>.onSubmit { save() }</code></td>
+                  <td>
+                    Runs when you press Return in a field or a TextEditor. In the Windows preview, Shift+Enter
+                    still inserts a line break in a TextEditor. The block reads current state directly.
+                    Provide a button when the on-screen keyboard might omit Return.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="note">
+            A Windows keyboard cannot reproduce iOS keyboard layouts or suggestions. Verify entry, Return and
+            dismissal on your target phone.
+          </aside>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#buttons"><small>Previous</small><span>Buttons and links</span></a
+            ><a href="#controls"><small>Next</small><span>Pickers and values</span></a>
+          </nav>
+        </article>
+
+        <article id="controls" data-title="Pickers and values" tabindex="-1">
+          <div class="category">Controls and events</div>
+          <h1>Pickers, toggles and progress</h1>
+          <p class="lead">
+            Bind a writable value to an input. Use the value itself when a view only displays it. This avoids
+            trying to write through a computed number or a string literal.
           </p>
           <h2 id="controls-a-reading-goal">A reading goal</h2>
           <p>
@@ -1016,71 +3218,54 @@ struct ContentView: View {
   }
 }</code></pre>
           </div>
-          <h2 id="controls-control-reference">Control reference</h2>
-          <div class="table-wrap">
+          <h2 id="controls-adjust-and-display-values">Adjust and display values</h2>
+          <div class="table-wrap api">
             <table>
               <thead>
                 <tr>
-                  <th>View</th>
-                  <th>Usage</th>
+                  <th>Example</th>
+                  <th>How it works</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><code>Text</code></td>
-                  <td>Pass a literal, a string property or a string containing interpolated values.</td>
-                </tr>
-                <tr>
-                  <td><code>Label</code></td>
-                  <td>Use <code>Label("Read", systemImage: "book")</code> to pair a title and a symbol.</td>
-                </tr>
-                <tr>
-                  <td><code>Image</code></td>
+                <tr data-symbol="Toggle" id="api-Toggle">
+                  <td><code>Toggle("Enabled", isOn: $enabled)</code></td>
                   <td>
-                    Use <code>Image(systemName: "star")</code> for a named symbol or
-                    <code>Image("assets/cover.png")</code> for a local file.
+                    Bind a Boolean. Use <code>enabled.toggle()</code> when another action needs to flip the
+                    same switch.
                   </td>
                 </tr>
-                <tr>
-                  <td><code>Button</code></td>
+                <tr data-symbol="Slider" id="api-Slider">
+                  <td><code>Slider(value: $pages, in: 0...50, step: 1)</code></td>
+                  <td>Bind a number and give a range. Set the step for whole pages or another increment.</td>
+                </tr>
+                <tr data-symbol="Stepper" id="api-Stepper">
+                  <td><code>Stepper("Goal", value: $goal, in: 1...50, step: 1)</code></td>
                   <td>
-                    Use <code>Button("Save") { save() }</code> or provide a custom <code>label:</code> block.
-                    Styles include <code>.plain</code>, <code>.bordered</code> and
-                    <code>.borderedProminent</code>.
+                    Increment or decrement a value with a pair of controls. Include the current value in the
+                    label with interpolation if needed.
                   </td>
                 </tr>
-                <tr>
-                  <td><code>TextField</code></td>
-                  <td>Bind a string with <code>text: $draft</code>. The first string is the prompt.</td>
-                </tr>
-                <tr>
-                  <td><code>SecureField</code></td>
+                <tr data-symbol="ProgressView" id="api-ProgressView">
+                  <td><code>ProgressView(value: pages, total: goal)</code></td>
                   <td>
-                    Use a string binding just like TextField. Masking the display does not protect a stored
-                    value.
+                    Shows a ratio. Use a positive total or pass a fraction between 0 and 1 as
+                    <code>value:</code> alone.
                   </td>
                 </tr>
-                <tr>
-                  <td><code>Toggle</code></td>
+                <tr data-symbol="Gauge" id="api-Gauge">
+                  <td><code>Gauge(value: pages, in: 0...100) { Text("Pages") }</code></td>
                   <td>
-                    Connect a Boolean using <code>isOn: $enabled</code>. An action can also call
-                    <code>enabled.toggle()</code>.
+                    Shows where a numeric value falls in the supplied range. Put a descriptive label in the
+                    trailing block.
                   </td>
                 </tr>
-                <tr>
-                  <td><code>Slider</code> / <code>Stepper</code></td>
-                  <td>Bind a number through <code>value:</code>. Supply a range with <code>in:</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>ProgressView</code></td>
+                <tr data-symbol=".labelsHidden" id="api-labelsHidden">
+                  <td><code>.labelsHidden()</code></td>
                   <td>
-                    Pass a fraction as <code>value:</code>, or pass a value and a positive
-                    <code>total:</code>.
+                    Hides the caption on supported controls. A toggle can then sit beside a separate label.
+                    When hiding a label, supply an accessible name and enough visible context.
                   </td>
-                </tr>
-                <tr>
-                  <td><code>Link</code></td>
-                  <td>Provide a label and an HTTPS destination. Test external opening on a device.</td>
                 </tr>
               </tbody>
             </table>
@@ -1122,20 +3307,162 @@ struct ContentView: View {
   }
 }</code></pre>
           </div>
-          <h2 id="controls-guard-an-action">Guard an action</h2>
+          <h2 id="controls-choices-and-dates">Choices and dates</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="Picker" id="api-Picker">
+                  <td><code>Picker("Color", selection: $choice) { … }</code></td>
+                  <td>
+                    Include a Text view for each option, with a tag matching the type of the selection.
+                    Initialize the selection to an existing tag.
+                  </td>
+                </tr>
+                <tr data-symbol=".tag" id="api-tag">
+                  <td><code>.tag("blue")</code></td>
+                  <td>
+                    Assigns a value to a picker option or tab. Keep values distinct and match the binding
+                    type.
+                  </td>
+                </tr>
+                <tr data-symbol="DatePicker" id="api-DatePicker">
+                  <td><code>DatePicker("Due", selection: $due)</code></td>
+                  <td>
+                    Bind a string in <code>YYYY-MM-DD</code> form. This represents a calendar date, without a
+                    time or time zone.
+                  </td>
+                </tr>
+                <tr data-symbol=".pickerStyle" id="api-pickerStyle">
+                  <td><code>.pickerStyle(.segmented)</code></td>
+                  <td>
+                    Use <code>.segmented</code> for the built-in presentation. Other picker styles are
+                    unavailable. Keep the labels short enough for a single row.
+                  </td>
+                </tr>
+                <tr data-symbol=".datePickerStyle" id="api-datePickerStyle">
+                  <td><code>.datePickerStyle(.compact)</code></td>
+                  <td>
+                    Use <code>.compact</code> for the built-in date picker. Only compact presentation is
+                    supported. The browser preview uses its own date input.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="adjacent" aria-label="Related pages">
+            <a href="#inputs"><small>Previous</small><span>Text fields</span></a
+            ><a href="#events"><small>Next</small><span>Gestures and callbacks</span></a>
+          </nav>
+        </article>
+
+        <article id="events" data-title="Gestures and callbacks" tabindex="-1">
+          <div class="category">Controls and events</div>
+          <h1>Gestures and callbacks</h1>
+          <p class="lead">
+            Callbacks contain statements. Read the current value directly in each block. Use a named function
+            when a button, keyboard submission and gesture should perform the same work.
+          </p>
+          <h2 id="events-respond-to-a-change">Respond to a change</h2>
           <p>
-            Use <code>.disabled(draft.isEmpty)</code> on a button to prevent an empty submission. For an
-            action on an existing view, attach <code>.onTapGesture { … }</code>. Use a labeled button when the
-            user needs an obvious action.
+            Tap the title to toggle the favorite state. Press and hold to clear it. Change the switch directly
+            and inspect the messages in Console with <kbd>Ctrl</kbd> + <kbd>J</kbd>.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var favorite = false
+
+  var body: some View {
+    VStack(spacing: 18) {
+      Text(favorite ? "Favorite" : "Tap to save")
+        .font(.title2)
+        .padding(16)
+        .onTapGesture { favorite.toggle() }
+        .onLongPressGesture { favorite = false }
+      Toggle("Keep on shelf", isOn: $favorite)
+        .onChange(of: favorite) { print(favorite) }
+    }
+    .padding(24)
+    .onAppear { print("Shelf opened") }
+  }
+}</code></pre>
+          </div>
+          <h2 id="events-choose-the-event">Choose the event</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol=".onTapGesture" id="api-onTapGesture">
+                  <td><code>.onTapGesture { favorite.toggle() }</code></td>
+                  <td>
+                    Attaches an action to an existing view. Prefer a labeled Button for a primary task so its
+                    purpose is easy to discover.
+                  </td>
+                </tr>
+                <tr data-symbol=".onLongPressGesture" id="api-onLongPressGesture">
+                  <td><code>.onLongPressGesture { favorite = false }</code></td>
+                  <td>
+                    Runs a secondary action after a sustained press. Provide another way to reach essential
+                    actions.
+                  </td>
+                </tr>
+                <tr data-symbol=".onAppear" id="api-onAppear">
+                  <td><code>.onAppear { print("Ready") }</code></td>
+                  <td>
+                    Runs when a view appears. Allow for another appearance with a new view identity. Avoid
+                    changing a condition that recreates the same view repeatedly.
+                  </td>
+                </tr>
+                <tr data-symbol=".onChange" id="api-onChange">
+                  <td><code>.onChange(of: favorite) { print(favorite) }</code></td>
+                  <td>
+                    Watches a value. The block takes no closure arguments. Read the new state by name. Do not
+                    keep writing back to the observed property.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            For a single-line field, see <a href="#api-onSubmit">onSubmit</a>. For a loop with a named row
+            parameter, see <a href="#api-ForEach">ForEach</a>.
+          </p>
+          <h2 id="events-trace-the-event">Trace the event</h2>
+          <p>
+            Set a breakpoint inside the action, then trigger the interaction in the phone preview. If nothing
+            happens, check the current binding, the disabled state and the event attached to that view. See
+            <a href="#debug">Debug an action</a>.
           </p>
           <nav class="adjacent" aria-label="Related pages">
-            <a href="#layout"><small>Previous</small><span>Layout and styling</span></a
+            <a href="#controls"><small>Previous</small><span>Pickers and values</span></a
             ><a href="#actions"><small>Next</small><span>Actions and functions</span></a>
           </nav>
         </article>
 
         <article id="actions" data-title="Actions and functions" tabindex="-1">
-          <div class="category">LumaUI</div>
+          <div class="category">Controls and events</div>
           <h1>Actions and functions</h1>
           <p class="lead">
             Put a short action in a button. Give it a named function once several controls need it or the work
@@ -1181,48 +3508,54 @@ struct ContentView: View {
   }
 }</code></pre>
           </div>
-          <h2 id="actions-events-and-effects">Events and effects</h2>
-          <div class="table-wrap">
+          <h2 id="actions-device-actions">Device actions</h2>
+          <div class="table-wrap api">
             <table>
               <thead>
                 <tr>
-                  <th>Action</th>
-                  <th>Behavior</th>
+                  <th>Example</th>
+                  <th>How it works</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr data-symbol="print" id="api-print">
                   <td><code>print(value)</code></td>
-                  <td>Write a value to the preview console. Avoid logging sensitive information.</td>
+                  <td>Logs a value in the preview console. Avoid printing confidential information.</td>
                 </tr>
-                <tr>
+                <tr data-symbol="haptic" id="api-haptic">
                   <td><code>haptic(.light)</code></td>
-                  <td>Request impact feedback. Hardware feedback needs a supported iPhone.</td>
-                </tr>
-                <tr>
-                  <td><code>share("A short note")</code></td>
-                  <td>Request the iOS share sheet with text.</td>
-                </tr>
-                <tr>
-                  <td><code>alert("Saved")</code></td>
-                  <td>Present a message.</td>
-                </tr>
-                <tr>
-                  <td><code>openURL("https://example.com")</code></td>
-                  <td>Request an external link. Use a destination you trust.</td>
-                </tr>
-                <tr>
-                  <td><code>.onAppear { … }</code></td>
                   <td>
-                    Run an action when the view appears. Account for it running again on a later appearance.
+                    Requests impact feedback. Other intensities are <code>.medium</code> and
+                    <code>.heavy</code>. Hardware feedback needs a supported iPhone.
                   </td>
+                </tr>
+                <tr data-symbol="alert" id="api-alert">
+                  <td><code>alert("Saved")</code></td>
+                  <td>Presents a short message. Use an inline status for frequent updates.</td>
+                </tr>
+                <tr data-symbol="copy" id="api-copy">
+                  <td><code>copy("Title")</code></td>
+                  <td>
+                    Requests copying a string to the clipboard. Initiate copying from an explicit user action.
+                  </td>
+                </tr>
+                <tr data-symbol="share" id="api-share">
+                  <td><code>share("A short note")</code></td>
+                  <td>
+                    Opens a system share sheet with text. For a standalone control see
+                    <a href="#api-ShareLink">ShareLink</a>.
+                  </td>
+                </tr>
+                <tr data-symbol="openURL" id="api-openURL">
+                  <td><code>openURL("https://example.com")</code></td>
+                  <td>Requests an external destination. Use a URL you trust.</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p>
-            The Windows preview can simulate or log device requests. Test haptics, links, alerts and sharing
-            on a signed device build.
+            The Windows preview can simulate or log device requests. Check haptics, clipboard, links, alerts
+            and sharing on a signed device build.
           </p>
           <h2 id="actions-common-expressions">Common expressions</h2>
           <p>
@@ -1234,8 +3567,8 @@ struct ContentView: View {
           <h2 id="actions-text-and-numbers">Text and numbers</h2>
           <p>
             Trim text before checking for a blank entry. For example,
-            <code>.disabled(draft.trimmed().isEmpty)</code> also rejects a draft made entirely of spaces. To
-            keep the saved value clean, change the Add action to <code>tasks.append(draft.trimmed())</code>.
+            <code>.disabled(draft.trimmed().isEmpty)</code> also rejects a draft made entirely of spaces.
+            Checklist saves the cleaned value with <code>tasks.append(draft.trimmed())</code>.
           </p>
           <div class="table-wrap">
             <table>
@@ -1285,13 +3618,13 @@ struct ContentView: View {
             </table>
           </div>
           <nav class="adjacent" aria-label="Related pages">
-            <a href="#controls"><small>Previous</small><span>Controls and input</span></a
+            <a href="#events"><small>Previous</small><span>Gestures and callbacks</span></a
             ><a href="#navigation"><small>Next</small><span>Navigation and tabs</span></a>
           </nav>
         </article>
 
         <article id="navigation" data-title="Navigation and tabs" tabindex="-1">
-          <div class="category">LumaUI</div>
+          <div class="category">Controls and events</div>
           <h1>Navigation and tabs</h1>
           <p class="lead">
             Use a stack for a path into detail screens. Use a tab view to switch between independent parts of
@@ -1345,10 +3678,147 @@ struct ContentView: View {
               navigation inside its own tab.
             </li>
           </ol>
-          <aside class="note">
-            The preview approximates navigation and tab bars. Check the native back gesture, system symbols
-            and safe areas on an iPhone.
-          </aside>
+          <h2 id="navigation-destinations-and-selection">Destinations and selection</h2>
+          <div class="table-wrap api">
+            <table>
+              <thead>
+                <tr>
+                  <th>Example</th>
+                  <th>How it works</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-symbol="NavigationStack" id="api-NavigationStack">
+                  <td><code>NavigationStack { … }</code></td>
+                  <td>Wraps the content that starts a navigation flow. Keep the title on a direct child.</td>
+                </tr>
+                <tr data-symbol="NavigationLink" id="api-NavigationLink">
+                  <td><code>NavigationLink("Chapter one") { … }</code></td>
+                  <td>Displays a button that opens the destination views in its trailing block.</td>
+                </tr>
+                <tr data-symbol=".navigationTitle" id="api-navigationTitle">
+                  <td><code>.navigationTitle("Library")</code></td>
+                  <td>Supplies a heading for the stack’s content.</td>
+                </tr>
+                <tr data-symbol="TabView" id="api-TabView">
+                  <td><code>TabView(selection: $tab) { … }</code></td>
+                  <td>
+                    Each top-level view defines one tab. Use <code>TabView { … }</code> for automatic
+                    selection. For controlled selection, add <code>.tag("books")</code> to the first tab and
+                    initialize <code>@State private var tab = "books"</code>. Give every tab a matching
+                    distinct tag.
+                  </td>
+                </tr>
+                <tr data-symbol=".tabItem" id="api-tabItem">
+                  <td><code>.tabItem { Label("Books", systemImage: "book") }</code></td>
+                  <td>Adds the tab title and symbol to a child of TabView.</td>
+                </tr>
+                <tr data-symbol=".sheet" id="api-sheet">
+                  <td><code>.sheet(isPresented: $showing) { … }</code></td>
+                  <td>
+                    Presents the trailing content when the Boolean is true. Set the same value to false to
+                    dismiss it.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="navigation-present-preferences">Present preferences</h2>
+          <p>
+            Open Preferences, change the switch and press the sheet’s built-in Done button. The main view
+            displays the new value because both views read the same state. You can also set
+            <code>showing = false</code> inside an action.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var showing = false
+  @State private var reminders = true
+
+  var body: some View {
+    VStack(spacing: 18) {
+      Text(reminders ? "Reminders on" : "Reminders off")
+      Button("Preferences") { showing = true }
+        .buttonStyle(.bordered)
+    }
+    .sheet(isPresented: $showing) {
+      VStack(spacing: 22) {
+        Toggle("Reminders", isOn: $reminders)
+      }
+      .padding(24)
+    }
+  }
+}</code></pre>
+          </div>
+          <h2 id="navigation-switch-tabs-from-a-button">Switch tabs from a button</h2>
+          <p>
+            Press Adjust total to set the selected tab by name. Change the page count, then choose View week
+            to return. Both tabs use one count. The gauge, grid and share action each read it directly.
+          </p>
+          <div class="listing">
+            <div class="listing-top">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14L10 21" /></svg
+              >ContentView.luma<button type="button" title="Copy code" aria-label="Copy code" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M15 8V5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2h3" />
+                </svg>
+              </button>
+            </div>
+            <pre tabindex="0"><code class="luma">import LumaUI
+
+struct ContentView: View {
+  @State private var tab = "week"
+  @State private var pages = 18
+
+  var body: some View {
+    TabView(selection: $tab) {
+      VStack(spacing: 16) {
+        GroupBox("Weekly reading") {
+          Gauge(value: pages, in: 0...40) {
+            Text("\(pages) of 40 pages")
+          }
+          Grid {
+            GridRow {
+              Text("Read")
+              Text("Remaining")
+            }
+            GridRow {
+              Text("\(pages)").bold()
+              Text("\(40 - pages)").bold()
+            }
+          }
+        }
+        Button("Adjust total") { tab = "edit" }
+        ShareLink(item: "I read \(pages) pages", label: "Share")
+      }
+      .padding(20)
+      .tabItem { Label("Week", systemImage: "book") }
+      .tag("week")
+
+      VStack(spacing: 20) {
+        Stepper("Pages: \(pages)", value: $pages, in: 0...40)
+        Button("View week") { tab = "week" }
+      }
+      .padding(20)
+      .tabItem { Label("Edit", systemImage: "pencil") }
+      .tag("edit")
+    }
+  }
+}</code></pre>
+          </div>
           <nav class="adjacent" aria-label="Related pages">
             <a href="#actions"><small>Previous</small><span>Actions and functions</span></a
             ><a href="#editor"><small>Next</small><span>Editor and preview</span></a>
@@ -1373,6 +3843,11 @@ struct ContentView: View {
             <strong>Close Others</strong>, <strong>Close All</strong> and <strong>Reveal in Explorer</strong>.
             Vanta remembers the open tabs and active file for each project.
           </p>
+          <p>
+            Hover over a swatch next to <code>Color(hex: "#B7F566")</code> to adjust the
+            <a href="#colors-pick-a-color-in-the-editor">color and opacity</a>. Open
+            <strong>Help → LumaUI Documentation</strong> for the language guides.
+          </p>
           <h2 id="editor-control-the-preview">Control the preview</h2>
           <div class="table-wrap">
             <table>
@@ -1395,7 +3870,7 @@ struct ContentView: View {
                   </td>
                 </tr>
                 <tr>
-                  <td>Device menu</td>
+                  <td><a href="#devices">Device menu</a></td>
                   <td>
                     Choose a screen size, then use the tools below the phone to rotate, zoom, fit or capture
                     it.
@@ -1421,66 +3896,65 @@ struct ContentView: View {
           </p>
           <nav class="adjacent" aria-label="Related pages">
             <a href="#navigation"><small>Previous</small><span>Navigation and tabs</span></a
-            ><a href="#design"><small>Next</small><span>Visual designer</span></a>
+            ><a href="#devices"><small>Next</small><span>Phone sizes</span></a>
           </nav>
         </article>
 
-        <article id="design" data-title="Visual designer" tabindex="-1">
+        <article id="devices" data-title="Phone sizes" tabindex="-1">
           <div class="category">Workspace</div>
-          <h1>Edit a screen in Design</h1>
+          <h1>Test different screen sizes</h1>
           <p class="lead">
-            Design edits the LumaUI view tree. Use it to arrange a screen and then inspect the result in Code.
+            The phone menu changes the preview’s layout area. The zoom controls only change how large it
+            appears on your desktop.
           </p>
           <figure>
             <button type="button" class="stage" data-enlarge aria-label="Enlarge screenshot">
               <img
                 loading="lazy"
-                src="../v2-designer.png"
+                src="../v21-devices.png"
                 width="1540"
                 height="964"
-                alt="The designer shows the view hierarchy and properties for the selected view."
+                alt="Choose a phone size from the menu above the preview."
               />
             </button>
-            <figcaption>
-              The designer shows the view hierarchy and properties for the selected view.
-            </figcaption>
+            <figcaption>Choose a phone size from the menu above the preview.</figcaption>
           </figure>
-          <h2 id="design-insert-a-view">Insert a view</h2>
+          <h2 id="devices-check-a-layout">Check a layout</h2>
           <ol>
             <li>
-              Open <code>ContentView.luma</code> in a Checklist project. Choose <strong>Design</strong>. If
-              the file has a syntax error, fix it in Code first.
+              Open the phone menu above the preview. Search by model name or viewport dimensions. Choose a
+              smaller phone, such as iPhone SE. Use <strong>Fit</strong> to see the whole screen. Start in
+              portrait.
             </li>
             <li>
-              Select the outer <code>VStack</code> and choose <strong>Text</strong> in the palette. The new
-              view is appended to the stack.
+              Give a row a long title. Check that the action is still reachable and the label wraps or
+              truncates as intended.
             </li>
             <li>
-              Select the new Text row. In the inspector, change <strong>Text</strong> to “Plan for this week”.
-              Press Enter or leave the field to apply the edit.
+              Rotate to landscape. If the bottom control disappears, move the content into a
+              <a href="#scroll">ScrollView</a> or reduce fixed heights.
             </li>
             <li>
-              Move the new row just below the Today heading. Check the phone preview. Switch to
-              <strong>Code</strong> and locate the new <code>Text</code> declaration.
+              Choose a larger phone. Look for rows with a fixed width that leave an unexpected gap. Use
+              <a href="#layout">flexible frames</a> for content meant to fill a container.
+            </li>
+            <li>
+              Return to portrait. Use the camera control below the phone to capture the preview for
+              comparison.
             </li>
           </ol>
-          <h2 id="design-move-or-remove-views">Move or remove views</h2>
+          <h2 id="devices-what-changes">What changes</h2>
           <p>
-            Drag a palette item or an existing row into a stack. Drop above or below a row to place a sibling.
-            Use <strong>Move up</strong> and <strong>Move down</strong> for one position at a time.
-            <strong>Remove view</strong> removes the selected view. Use <strong>Undo</strong> or
-            <strong>Redo</strong> to reverse or restore an edit.
+            The menu groups 32 presets including iPhone SE, mini, Plus and the iPhone 18 Pro and Pro Max
+            sizes. Presets simulate logical screen dimensions and system chrome. Zooming to 75% preserves the
+            size the app sees. Choosing a different phone changes the available space. The same source and
+            project settings apply across presets.
           </p>
-          <h2 id="design-choose-the-right-editor">Choose the right editor</h2>
+          <h2 id="devices-before-you-ship">Before you ship</h2>
           <p>
-            The inspector adapts to the selected type. For example, a button exposes its title and a text view
-            exposes its text. Change available properties such as color, padding and font. Choose
-            <strong>Show in code</strong> for the source behind that view.
-          </p>
-          <p>
-            Write conditions, bindings, reusable views and action logic in Code. A row inside
-            <code>ForEach</code> describes every generated item. Editing that declaration affects the whole
-            list.
+            Check the <a href="#signing">signed build</a> on hardware, especially the keyboard, system fonts,
+            safe areas, gestures and accessibility settings. The Windows preview uses browser controls. It
+            cannot test a particular version of iOS, boot an iPhone or launch an external IPA.
           </p>
           <nav class="adjacent" aria-label="Related pages">
             <a href="#editor"><small>Previous</small><span>Editor and preview</span></a
@@ -1499,7 +3973,7 @@ struct ContentView: View {
             <button type="button" class="stage" data-enlarge aria-label="Enlarge screenshot">
               <img
                 loading="lazy"
-                src="../v2-debug.png"
+                src="../v21-debug.png"
                 width="1540"
                 height="964"
                 alt="The Debug view shows action statements, state and event history."
@@ -1510,29 +3984,65 @@ struct ContentView: View {
           <h2 id="debug-set-a-breakpoint">Set a breakpoint</h2>
           <ol>
             <li>
-              Open the Checklist project. Choose <strong>Debug</strong> and locate
-              <code>tasks.append(draft)</code> in the Add action.
+              Open Checklist. Select <strong>Debug</strong> near the bottom of the left rail or press
+              <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd>. This toggles the Debug tab in the lower
+              panel. The source stays open above it.
             </li>
             <li>
-              Click the action row or its line in the editor gutter to arm the breakpoint. Put breakpoints on
-              executable statements.
+              Put the text cursor on <code>tasks.append(draft.trimmed())</code> inside
+              <code>addTask()</code> and press <kbd>F9</kbd>. A breakpoint needs an executable statement. Move
+              it to its own line if you have several actions on one line.
             </li>
             <li>
-              Type “Pack charger” into the phone’s text field. Press <strong>Add</strong> to run the action
-              and pause at the breakpoint.
+              Enter “Pack charger” in the preview’s text field. Press <strong>Add</strong> to pause just
+              before the append.
             </li>
           </ol>
           <h2 id="debug-step-and-inspect">Step and inspect</h2>
           <p>
-            Look at <code>draft</code> and <code>tasks</code> in the state inspector. Press
-            <strong>Step</strong> to execute the append, then step through the line that clears the draft. Use
-            <strong>Resume</strong> to continue. Click the breakpoint again to disarm it.
+            Find <code>draft</code> and <code>tasks</code> under <strong>State</strong>. Press
+            <strong>Step</strong> (<kbd>F10</kbd>) to append the task. The array has an extra item and
+            <code>draft</code> still contains the name. Step again to clear the draft. Press
+            <strong>Resume</strong> (<kbd>F8</kbd>) to finish a paused action. Toggle the breakpoint off with
+            <kbd>F9</kbd>.
           </p>
           <p>
-            Use the state editor to try a value without rewriting the initial declaration. Review the event
-            history for the order of actions. State edits affect the running preview. Changes to stored values
-            can persist after a reload.
+            To test another input, edit a state value and press Enter. Click an event or source line to jump
+            to the code. Use <strong>Clear events</strong> to start a new trace or
+            <strong>Remove all breakpoints</strong> to let the app run uninterrupted. These edits change the
+            running preview. Values in <code>@AppStorage</code> can persist after a reload.
           </p>
+          <h2 id="debug-edit-a-running-value">Edit a running value</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>State type</th>
+                  <th>How to change it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Text or number</td>
+                  <td>
+                    Type the new value. Press Enter to apply it or Escape to discard the edit. Strings need no
+                    quotes.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Boolean</td>
+                  <td>Click the checkbox to toggle a true or false value.</td>
+                </tr>
+                <tr>
+                  <td>Array or record</td>
+                  <td>
+                    Edit as JSON. For example, use <code>["Plan", "Read"]</code> for the Checklist array.
+                    Shift+Enter adds a line. Press Enter to apply. Keep the same data shape.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <h2 id="debug-try-a-reproducible-case">Try a reproducible case</h2>
           <p>
             Replace a scratch project’s source with the example below. Break on <code>count += 1</code>. Set
@@ -1601,7 +4111,7 @@ struct ContentView: View {
             </table>
           </div>
           <nav class="adjacent" aria-label="Related pages">
-            <a href="#design"><small>Previous</small><span>Visual designer</span></a
+            <a href="#devices"><small>Previous</small><span>Phone sizes</span></a
             ><a href="#settings"><small>Next</small><span>Settings and keys</span></a>
           </nav>
         </article>
@@ -1715,6 +4225,18 @@ struct ContentView: View {
                 <tr>
                   <td>Ctrl+J / Ctrl+Shift+M</td>
                   <td>Open Console or Problems.</td>
+                </tr>
+                <tr>
+                  <td>Ctrl+Shift+D</td>
+                  <td>Toggle the Debug panel.</td>
+                </tr>
+                <tr>
+                  <td>F9</td>
+                  <td>Toggle an action breakpoint at the cursor.</td>
+                </tr>
+                <tr>
+                  <td>F10 / F8</td>
+                  <td>Step through an action or resume it.</td>
                 </tr>
                 <tr>
                   <td>Ctrl+Shift+G</td>
@@ -1943,7 +4465,7 @@ struct ContentView: View {
           <div class="category">Reference</div>
           <h1>Open an existing React app</h1>
           <p class="lead">
-            Vanta 2.0 keeps the React and TypeScript path for projects created with older versions. Opening a
+            Vanta 2.1 keeps the React and TypeScript path for projects created with older versions. Opening a
             project preserves its files.
           </p>
           <h2 id="react-recognize-a-web-project">Recognize a web project</h2>
@@ -2075,6 +4597,48 @@ export function ShareButton() {
             Use the supported views, modifiers, state wrappers and actions in this reference. Swift packages,
             arbitrary Apple frameworks and unlisted SwiftUI APIs require separate native development.
           </p>
+          <h2 id="limitations-runtime-limits">Runtime limits</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>Guidance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Rendering</td>
+                  <td>
+                    Keep the visible tree small. The runtime limits each pass to 3,500 nodes. A repeated row
+                    can contain several views. Split large feeds into pages.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Drawing</td>
+                  <td>
+                    A Path can contain 5,000 drawing commands. Use solid colors for its fill and stroke.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Networking</td>
+                  <td>
+                    Use final HTTPS URLs with no embedded credentials. JSON requests and responses are limited
+                    to 2 MiB. Up to 16 requests can be pending at once. Preview requests need a server that
+                    allows browser access.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Work in actions</td>
+                  <td>
+                    The runtime bounds work per event. For large collections process a smaller subset at a
+                    time. Avoid an <code>.onChange</code> handler that keeps writing a different value to its
+                    own input.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <h2 id="limitations-distribution-boundaries">Distribution boundaries</h2>
           <p>
             Windows builds produce local IPAs. A standard iPhone needs valid signing. For native SDK extension

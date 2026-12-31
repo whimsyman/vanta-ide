@@ -457,13 +457,13 @@ kbd {
   font-size: max(12px, 2.4cqw);
   padding: 1.3cqw 3.9cqw;
   border-radius: 1.5cqw;
-  background: var(--lime);
-  color: #142001;
-  box-shadow: inset 0 1px #eaffaba8;
+  background: #0a84ff;
+  color: #fff;
+  box-shadow: inset 0 1px #b3d9ff80;
   touch-action: manipulation;
 }
 .increment:hover {
-  background: #d2ff7a;
+  background: #0974dc;
 }
 .glass .increment:active {
   transform: scale(0.94);
@@ -951,5 +951,43 @@ body:has(#viewer[open]) {
   *:after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+.caption-actions {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  flex-wrap: wrap;
+}
+.tour figcaption a[hidden] {
+  display: none;
+}
+.tour figcaption .tide-download {
+  color: var(--lime);
+}
+@media (max-width: 465px) {
+  .views .ico {
+    display: none;
+  }
+  .views {
+    gap: clamp(11px, 4.2vw, 17px);
+  }
+  .views button {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 355px) {
+  .views button {
+    font-size: 12px;
+  }
+  .expand {
+    width: 27px;
+  }
+  .bar {
+    gap: 5px;
+  }
+  .caption-actions {
+    gap: 11px;
   }
 }
