@@ -1,6 +1,6 @@
 // Highlight only whole tokens in the static examples. Copy the source exactly as written.
 const token =
-  /\/\/.*|"(?:[^"\\]|\\.)*"|@\w+|\b(?:import|private|struct|let|var|some|func|in|if|else|return)\b|\b(?:true|false|\d+(?:\.\d+)?)\b|\b[A-Z]\w*/g
+  /\/\/.*|"(?:[^"\\]|\\.)*"|@\w+|\b(?:import|private|public|struct|let|var|some|func|in|if|else|return|guard|switch|case|default|for)\b|\b(?:true|false|nil|\d+(?:\.\d+)?)\b|\b[A-Z]\w*/g
 function highlightLuma(block) {
   const source = block.textContent
   block.replaceChildren()
@@ -18,7 +18,7 @@ function highlightLuma(block) {
           ? 'attribute'
           : /^[A-Z]/.test(value)
             ? 'type'
-            : /^["\d]|^true$|^false$/.test(value)
+            : /^["\d]|^true$|^false$|^nil$/.test(value)
               ? 'literal'
               : 'keyword'
       node.textContent = value
@@ -77,9 +77,14 @@ function display(tab) {
   const demo = panel.querySelector('#demo')
   demo.alt = tab.dataset.alt
   demo.src = tab.dataset.image
-  panel.querySelector('figcaption span').textContent = tab.dataset.info
+  panel.querySelector('figcaption > span').textContent = tab.dataset.info
   panel.querySelector('.guide').href = 'docs/#' + tab.dataset.link
-  panel.querySelector('.tide-download').hidden = tab.dataset.link !== 'tide'
+  const link = panel.querySelector('.sample-download')
+  link.hidden = !tab.dataset.sample
+  if (tab.dataset.sample) {
+    link.href = tab.dataset.sample
+    link.querySelector('span').textContent = 'Download ' + tab.dataset.sample
+  }
 }
 tabs.forEach((tab, i) => {
   tab.onclick = () => display(tab)

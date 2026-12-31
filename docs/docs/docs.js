@@ -11,9 +11,54 @@ let current = articles[0]
 let headings = []
 let previousSection
 
+const groups = [...contents.querySelectorAll('.nav-set')]
+for (const group of groups)
+  group.open = Boolean(group.querySelector('a[href="#introduction"],a[href="#reference"]'))
+for (const heading of document.querySelectorAll('#reader h2[id]')) {
+  const anchor = document.createElement('a')
+  anchor.href = '#' + heading.id
+  anchor.className = 'heading-link'
+  anchor.textContent = heading.textContent
+  anchor.title = 'Link to this section'
+  heading.replaceChildren(anchor)
+}
+const apiFilter = document.querySelector('.api-filter')
+const apiQuery = apiFilter.querySelector('input')
+const symbolGroups = [...document.querySelectorAll('.symbol-index')]
+function filterIndex() {
+  const words = apiQuery.value.toLowerCase().trim().split(/\s+/)
+  let count = 0
+  for (const group of symbolGroups) {
+    let hits = 0
+    for (const item of group.querySelectorAll('a')) {
+      const label = (item.textContent + ' ' + item.title).toLowerCase()
+      item.hidden = !words.every((word) => label.includes(word))
+      if (!item.hidden) hits++
+    }
+    count += hits
+    group.hidden = group.previousElementSibling.hidden = !hits
+  }
+  apiFilter.querySelector('output').value = count === 1 ? '1 result' : count + ' results'
+  if (current.id === 'reference') updateToc()
+}
+apiQuery.oninput = filterIndex
+apiQuery.onkeydown = (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault()
+    document.querySelector('.symbol-index a:not([hidden])')?.click()
+  }
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    apiQuery.value = ''
+    filterIndex()
+  }
+}
+apiFilter.hidden = false
+filterIndex()
 function menu(open) {
   browse.setAttribute('aria-expanded', String(open))
   contents.classList.toggle('open', open)
+  if (open) contents.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' })
 }
 browse.onclick = () => menu(!contents.classList.contains('open'))
 document.addEventListener('pointerdown', (e) => {
@@ -29,6 +74,20 @@ function outline() {
   }
   previousSection = line
 }
+function updateToc() {
+  headings = [...current.querySelectorAll('h2:not([hidden])')]
+  const title = document.createElement('strong')
+  title.textContent = 'On this page'
+  toc.replaceChildren(title)
+  for (const heading of headings) {
+    const link = document.createElement('a')
+    link.href = '#' + heading.id
+    link.textContent = heading.textContent
+    toc.append(link)
+  }
+  previousSection = undefined
+  outline()
+}
 function route() {
   if (location.hash === '#reader') return document.querySelector('#reader').focus()
   const element = document.getElementById(location.hash.slice(1))
@@ -40,24 +99,20 @@ function route() {
   for (const link of topicLinks) {
     if (link.hash === '#' + next.id) {
       link.setAttribute('aria-current', 'page')
+      link.closest('.nav-set').open = true
       const r = link.getBoundingClientRect()
       const panel = contents.getBoundingClientRect()
       if (r.top < panel.top || r.bottom > panel.bottom)
         contents.scrollTop += r.top - panel.top - panel.height / 3
     } else link.removeAttribute('aria-current')
   }
-  headings = [...next.querySelectorAll('h2')]
-  const title = document.createElement('strong')
-  title.textContent = 'On this page'
-  toc.replaceChildren(title)
-  for (const heading of headings) {
-    const link = document.createElement('a')
-    link.href = '#' + heading.id
-    link.textContent = heading.textContent
-    toc.append(link)
+  if (next.id === 'reference' && element?.hidden) {
+    apiQuery.value = ''
+    filterIndex()
   }
+  updateToc()
   if (location.hash) next.focus({ preventScroll: true })
-  if (element?.matches('h2,[data-symbol]')) element.scrollIntoView({ block: 'start' })
+  if (element?.matches('h2,[data-symbol],[data-shorthand]')) element.scrollIntoView({ block: 'start' })
   else window.scrollTo(0, 0)
   previousSection = undefined
   outline()
@@ -90,11 +145,24 @@ const topics = articles.flatMap((article) => {
       symbol: true,
     })
   }
+  for (const row of article.querySelectorAll('[data-shorthand]')) {
+    const aliases = row.dataset.shorthand.toLowerCase().split(/\s+/)
+    entries.push({
+      page,
+      title: row.dataset.shorthand,
+      id: row.id,
+      body: row.cells[1].textContent.trim().replace(/\s+/g, ' '),
+      aliases,
+    })
+  }
   for (const heading of article.querySelectorAll('h2')) {
     let node = heading.nextElementSibling
     const parts = []
     while (node && !node.matches('h2,nav')) {
-      if (!node.matches('.symbol-index')) parts.push(node.textContent.trim())
+      if (!node.matches('.symbol-index,.syntax,.api')) {
+        if (node.matches('.checkpoint')) parts.push(node.dataset.file)
+        else parts.push(node.textContent.trim())
+      }
       node = node.nextElementSibling
     }
     entries.push({
@@ -117,10 +185,11 @@ function highlight(index) {
 function search() {
   const term = query.value.toLowerCase().trim()
   const words = term
-    .replace(/[(){}:$,]/g, ' ')
+    .replace(/[(){}:,]/g, ' ')
     .trim()
     .split(/\s+/)
     .filter(Boolean)
+  if (!words.length && term) words.push(term)
   results.replaceChildren()
   const ranked = topics
     .map((item) => {
@@ -129,10 +198,14 @@ function search() {
       const body = item.body.toLowerCase()
       const text = [heading, label, body].join(' ')
       if (!term) return { item, score: articles.some((a) => a.id === item.id) ? 1 : 0 }
+      if (item.aliases?.includes(term)) return { item, score: 240 }
+      if (item.symbol && heading === term) return { item, score: 500 }
+      if (heading === term || (label === term && articles.some((a) => a.id === item.id)))
+        return { item, score: 290 }
       if (!words.every((word) => text.includes(word))) return { item, score: 0 }
       const exact = item.symbol && words[0]?.replace(/^\./, '') === heading.replace(/^\./, '')
       const score =
-        (exact ? 180 : 0) +
+        (exact ? 250 : 0) +
         (item.symbol && heading.includes(words[0]) ? 28 : 0) +
         (heading.includes(term) ? 60 : 0) +
         (label === term ? 30 : 0) +
@@ -149,6 +222,7 @@ function search() {
     entry.href = '#' + item.id
     const title = document.createElement('strong')
     title.textContent = item.title
+    if (item.symbol || item.aliases) entry.classList.add('api-result')
     const excerpt = document.createElement('span')
     const offset = Math.max(0, item.body.toLowerCase().indexOf(words[0]) - 38)
     excerpt.textContent = item.page + ' · ' + (offset ? '…' : '') + item.body.slice(offset, offset + 140)

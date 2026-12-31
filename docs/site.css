@@ -963,7 +963,7 @@ body:has(#viewer[open]) {
 .tour figcaption a[hidden] {
   display: none;
 }
-.tour figcaption .tide-download {
+.tour figcaption .sample-download {
   color: var(--lime);
 }
 @media (max-width: 465px) {
@@ -989,5 +989,70 @@ body:has(#viewer[open]) {
   }
   .caption-actions {
     gap: 11px;
+  }
+}
+
+.views button {
+  white-space: nowrap;
+}
+@media (max-width: 825px) {
+  .views {
+    gap: clamp(12px, 2.6vw, 18px);
+  }
+  .views .ico {
+    display: none;
+  }
+  .views button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 585px) {
+  .bar {
+    align-items: start;
+    gap: 9px;
+  }
+  .views {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    flex: 1;
+    gap: 2px 7px;
+  }
+  .views button {
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    font-size: 13px;
+  }
+  .views [aria-selected='true'] {
+    background: #c4fa5612;
+    color: var(--lime);
+    border-radius: 7px;
+  }
+  .views [aria-selected='true']:after {
+    display: none;
+  }
+  .bar .expand {
+    margin-top: 4px;
+  }
+  .bar {
+    padding-bottom: 9px;
+  }
+  .caption-actions .sample-download {
+    margin-right: 4px;
+  }
+}
+@media (max-width: 375px) {
+  .views button {
+    font-size: 12px;
+  }
+  .caption-actions {
+    font-size: 12.5px;
+    gap: 7px;
+  }
+  .tour figcaption .sample-download {
+    gap: 4px;
+  }
+  .caption-actions .guide {
+    gap: 3px;
   }
 }

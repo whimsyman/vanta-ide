@@ -1,15 +1,15 @@
 # Vanta for Windows
 
-Build iPhone apps on a Windows PC. Vanta 2.1 includes the LumaUI editor, an interactive phone preview with multiple screen sizes, an action debugger and an IPA builder.
+Build iPhone apps on a Windows PC. Vanta 2.2 includes a LumaUI workspace with project-wide navigation, an interactive phone preview, a test runner, an action debugger and an IPA builder.
 
-**[Download Vanta 2.1.0 for Windows x64](https://github.com/whimsyman/vanta-ide/releases/download/v2.1.0/Vanta-Setup-2.1.0-x64.exe)** · [SHA-256 checksum](https://github.com/whimsyman/vanta-ide/releases/download/v2.1.0/Vanta-Setup-2.1.0-x64.exe.sha256) · [Website](https://vanta.justloofy.dev/) · [Documentation](https://vanta.justloofy.dev/docs/) · [All releases](https://github.com/whimsyman/vanta-ide/releases)
+**[Download Vanta 2.2.0 for Windows x64](https://github.com/whimsyman/vanta-ide/releases/download/v2.2.0/Vanta-Setup-2.2.0-x64.exe)** · [SHA-256 checksum](https://github.com/whimsyman/vanta-ide/releases/download/v2.2.0/Vanta-Setup-2.2.0-x64.exe.sha256) · [Website](https://vanta.justloofy.dev/) · [Documentation](https://vanta.justloofy.dev/docs/) · [All releases](https://github.com/whimsyman/vanta-ide/releases)
 
-![Vanta editing ContentView.luma with the Today checklist running in the phone preview](docs/v21-editor.png)
+![FieldNotes open in Vanta with a multi-file LumaUI project and the interactive phone preview](docs/v22-fieldnotes.png)
 
 ## Install
 
-1. Download **Vanta-Setup-2.1.0-x64.exe** and the matching checksum on Windows 10 or 11 x64. Close Vanta before upgrading.
-2. The Windows installer is unsigned. Check the download by running `Get-FileHash .\Vanta-Setup-2.1.0-x64.exe -Algorithm SHA256` in PowerShell from the download folder. Compare the full hash with the checksum.
+1. Download **Vanta-Setup-2.2.0-x64.exe** and the matching checksum on Windows 10 or 11 x64. Close Vanta before upgrading.
+2. The Windows installer is unsigned. Check the download by running `Get-FileHash .\Vanta-Setup-2.2.0-x64.exe -Algorithm SHA256` in PowerShell from the download folder. Compare the full hash with the checksum.
 3. Run setup, choose whether to add a desktop shortcut and open Vanta from Start. Setup installs it for the current Windows account.
 
 Updates and uninstalling preserve your projects and preferences. To remove Vanta, find it under **Settings → Apps** in Windows.
@@ -44,6 +44,12 @@ Choose a [phone size](https://vanta.justloofy.dev/docs/#devices) and try your la
 - [LumaUI reference](https://vanta.justloofy.dev/docs/#reference) · [Button playground](https://vanta.justloofy.dev/docs/#style-lab) · [Colors and gradients](https://vanta.justloofy.dev/docs/#colors)
 - [Debugging](https://vanta.justloofy.dev/docs/#debug) · [Settings and shortcuts](https://vanta.justloofy.dev/docs/#settings)
 - [Build an IPA](https://vanta.justloofy.dev/docs/#build) · [Sign for a device](https://vanta.justloofy.dev/docs/#signing) · [Export to Xcode](https://vanta.justloofy.dev/docs/#xcode)
+
+## Build a multi-screen app
+
+[Download FieldNotes.zip](https://vanta.justloofy.dev/FieldNotes.zip), extract it and open the folder containing `ios.json`. The [FieldNotes tutorial](https://vanta.justloofy.dev/docs/#fieldnotes) follows one note through search, navigation, editing and persistence.
+
+Use **Ctrl+Alt+N** to create a new LumaUI view. **Ctrl+T** finds symbols throughout the project and **Ctrl+Shift+O** opens the current file’s outline. **F12** jumps to a definition, **Shift+F12** lists references, and **F2** renames a symbol. Run the project’s tests with **Ctrl+Shift+U**. See [Editor and preview](https://vanta.justloofy.dev/docs/#editor) and [Testing](https://vanta.justloofy.dev/docs/#tests).
 
 ## Try Tide
 
